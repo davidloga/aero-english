@@ -5,11 +5,11 @@ App web instalable (PWA) de inglés técnico para inspectores de calidad y verif
 **Dirección:** https://davidloga.github.io/aero-english/
 
 ## Módulos
-- **Frases A–Z**: libro de frases de inspección ordenado alfabéticamente, en español e inglés, con audio y favoritas.
-- **Buscar**: buscador sin conexión en los dos idiomas, con sinónimos y tolerancia a faltas.
-- **Defectología**: defectos por categoría (sellantes, eléctrico, mazos, estructura, fijaciones, superficie, composite, FOD) con nombre en español e inglés.
-- **Aprende**: lecciones cortas con racha diaria, XP y repaso de fallos.
-- **Perfil**: cuenta, audio y objetivo diario.
+- **Inicio**: objetivo diario, racha, frase y defecto del día, continuar el curso.
+- **Curso**: 3 niveles y 13 unidades con teoría, vocabulario, lecciones tipo Duolingo, examen (80 %) y diploma interno por nivel.
+- **Frases A–Z + buscador**: libro de frases ordenado alfabéticamente con buscador ES/EN sin conexión (sinónimos y faltas).
+- **Defectología**: 65 defectos con ilustración propia y, cuando existe, foto real libre de derechos.
+- **Herramientas**: avión interactivo (planta, perfil, estructura y modo reto), redactor de hallazgos, alfabeto OTAN y medidas, tarjetas de repaso.
 
 ## Contenido y derechos
 Todo el texto es de redacción propia, con terminología técnica general. No contiene documentación de ninguna empresa.

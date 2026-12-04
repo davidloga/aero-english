@@ -178,9 +178,11 @@
       score -= n * 0.01;
       res.push({ doc: doc, score: score, hits: hits });
     });
-    var max = terms.length > 1 ? Math.max.apply(null, res.map(function (r) { return r.hits; }).concat(0)) : 1;
-    return res.filter(function (r) { return terms.length < 3 || r.hits >= Math.min(max, Math.ceil(terms.length / 2)); })
-      .sort(function (a, b) { return b.score - a.score; }).slice(0, 25);
+    var max = Math.max.apply(null, res.map(function (r) { return r.hits; }).concat(0));
+    var min = Math.min(max, Math.ceil(terms.length / 2));
+    res = res.filter(function (r) { return r.hits >= min; }).sort(function (a, b) { return (b.hits === max) - (a.hits === max) || b.score - a.score; });
+    var full = res.filter(function (r) { return r.hits === max; }).length;
+    return res.slice(0, max === terms.length && terms.length > 1 ? Math.max(full, Math.min(full + 6, 12)) : 25);
   }
 
   /* Palabras a resaltar en un texto según la búsqueda. */

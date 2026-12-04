@@ -56,6 +56,8 @@
     ['est', 'Taladro ovalizado', 'Elongated hole', 'Taladro deformado que ha perdido su forma circular.', 'The hole is elongated.'],
     ['est', 'Distancia al borde incorrecta', 'Incorrect edge distance', 'El taladro está más cerca del borde de lo permitido.', 'The edge distance is below the minimum.'],
     ['est', 'Escalón / desajuste', 'Mismatch / step', 'Diferencia de nivel entre dos piezas que deberían quedar enrasadas.', 'There is a step between the two skin panels.'],
+    ['est', 'Grietas por corrosión bajo tensión', 'Stress corrosion cracking', 'Grietas que aparecen cuando coinciden una tensión mantenida y un ambiente corrosivo.', 'Stress corrosion cracking was found near the lug.'],
+    ['est', 'Daño por impacto de ave', 'Bird strike damage', 'Abolladura o perforación causada por el choque de un ave, normalmente en radomo, bordes de ataque o motores.', 'There is bird strike damage on the radome.'],
     ['est', 'Holgura sin suplementar', 'Unshimmed gap', 'Hueco entre piezas que debería haberse rellenado con un suplemento.', 'The gap has not been shimmed.'],
 
     ['fij', 'Remache sobresaliente', 'Proud rivet', 'La cabeza avellanada queda por encima de la superficie.', 'The rivet head is proud of the surface.'],
@@ -70,6 +72,8 @@
     ['sup', 'Corrosión', 'Corrosion', 'Deterioro del metal por reacción con el entorno: polvo blanco en aluminio u óxido en acero.', 'There is corrosion on the lower flange.'],
     ['sup', 'Corrosión por picaduras', 'Pitting corrosion', 'Pequeñas cavidades localizadas en la superficie del metal.', 'There is pitting corrosion around the fastener.'],
     ['sup', 'Corrosión filiforme', 'Filiform corrosion', 'Corrosión en forma de hilos que avanza bajo la pintura.', 'There is filiform corrosion under the paint.'],
+    ['sup', 'Corrosión por exfoliación', 'Exfoliation corrosion', 'Corrosión intergranular que levanta el metal en capas, típica de perfiles extruidos de aluminio.', 'There is exfoliation corrosion on the edge of the extrusion.'],
+    ['sup', 'Corrosión galvánica', 'Galvanic corrosion', 'Corrosión por contacto entre dos metales distintos en presencia de humedad, por ejemplo aluminio con acero sin aislar.', 'There is galvanic corrosion between the steel bracket and the aluminium skin.'],
     ['sup', 'Imprimación dañada', 'Damaged primer', 'La capa de imprimación está levantada o rayada y deja el metal sin protección.', 'The primer is damaged and the bare metal is exposed.'],
     ['sup', 'Pintura despegada', 'Paint peeling', 'Pérdida de adherencia de la pintura, que se levanta en escamas.', 'The paint is peeling on the access panel.'],
     ['sup', 'Descolgados', 'Paint runs / sags', 'Acumulación de pintura que escurre por exceso de producto.', 'There are paint runs on the vertical surface.'],
@@ -80,6 +84,7 @@
     ['com', 'Fibras expuestas', 'Exposed fibres', 'La resina superficial se ha perdido y deja las fibras al descubierto.', 'There are exposed fibres at the trimmed edge.'],
 
     ['fod', 'FOD (objeto extraño)', 'FOD (foreign object debris)', 'Cualquier objeto o resto que no debería estar en el avión: virutas, tornillos, herramientas, envoltorios.', 'FOD was found inside the wing box.'],
+    ['fod', 'Daño en álabes del fan', 'Fan blade damage', 'Álabes doblados, mellados o rotos por la ingestión de un objeto extraño o de un ave.', 'There is fan blade damage caused by foreign object ingestion.'],
     ['fod', 'Virutas metálicas', 'Swarf / metal chips', 'Restos de taladrado o mecanizado que quedan en la zona de trabajo.', 'There is swarf in the bottom of the bay.'],
     ['fod', 'Herramienta olvidada', 'Lost tool', 'Una herramienta no aparece al terminar el trabajo; la zona no puede cerrarse.', 'A tool is missing. The area cannot be closed.'],
     ['fod', 'Contaminación', 'Contamination', 'Grasa, aceite, polvo u otros restos en una superficie que debe estar limpia.', 'The surface is contaminated with grease.']
