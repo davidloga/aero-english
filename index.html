@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inglés Aeronáutico QA</title>
+<meta name="theme-color" content="#0E2A47">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Aero English">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css?v=0.1.0">
+</head>
+<body>
+<div id="auth" hidden></div>
+<div id="shell" hidden>
+  <header class="top"><div class="row"><div><h1 id="title">Frases</h1><div class="sub" id="subtitle"></div></div><span class="pill" id="streak" hidden></span></div></header>
+  <main id="app"></main>
+  <nav class="nav" id="nav">
+    <button data-v="frases"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/></svg>Frases</button>
+    <button data-v="buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>Buscar</button>
+    <button data-v="defectos"><svg viewBox="0 0 24 24"><path d="M12 3l9.5 17H2.5z"/><path d="M12 10v4.5M12 17.5v.5"/></svg>Defectos</button>
+    <button data-v="aprende"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg>Aprende</button>
+    <button data-v="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Perfil</button>
+  </nav>
+</div>
+<div id="layer"></div>
+<div class="toast" id="toast"></div>
+
+<script src="js/config.js?v=0.1.0"></script>
+<script src="js/data/frases.js?v=0.1.0"></script>
+<script src="js/data/defectos.js?v=0.1.0"></script>
+<script src="js/data/fotos.js?v=0.1.0"></script>
+<script src="js/data/lecciones.js?v=0.1.0"></script>
+<script src="js/search.js?v=0.1.0"></script>
+<script src="js/store.js?v=0.1.0"></script>
+<script src="js/app.js?v=0.1.0"></script>
+</body>
+</html>

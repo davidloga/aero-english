@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17406B"/><stop offset="1" stop-color="#0E2A47"/></linearGradient></defs>
+  <rect width="512" height="512" fill="url(#g)"/>
+  <circle cx="256" cy="232" r="150" fill="none" stroke="#F2A900" stroke-width="14"/>
+  <path d="M256 112 L276 210 L370 236 L370 258 L276 246 L270 318 L306 342 L306 360 L256 348 L206 360 L206 342 L242 318 L236 246 L142 258 L142 236 L236 210 Z" fill="#FFFFFF"/>
+  <text x="256" y="452" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="64" fill="#FFFFFF" letter-spacing="4">QA · EN</text>
+</svg>
