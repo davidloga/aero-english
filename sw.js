@@ -1,6 +1,6 @@
 /* Service worker: funciona sin conexión y avisa de nuevas versiones. */
-var VERSION = 'ae-0.2.0';
-var FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css?v=0.2.0', 'js/config.js?v=0.2.0', 'js/data/frases.js?v=0.2.0', 'js/data/defectos.js?v=0.2.0', 'js/data/fotos.js?v=0.2.0', 'js/data/curso.js?v=0.2.0', 'js/data/avion.js?v=0.2.0', 'js/illus.js?v=0.2.0', 'js/search.js?v=0.2.0', 'js/store.js?v=0.2.0', 'js/app.js?v=0.2.0', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+var VERSION = 'ae-0.2.1';
+var FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css?v=0.2.1', 'js/config.js?v=0.2.1', 'js/data/frases.js?v=0.2.1', 'js/data/defectos.js?v=0.2.1', 'js/data/fotos.js?v=0.2.1', 'js/data/curso.js?v=0.2.1', 'js/data/avion.js?v=0.2.1', 'js/illus.js?v=0.2.1', 'js/search.js?v=0.2.1', 'js/store.js?v=0.2.1', 'js/app.js?v=0.2.1', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(FILES); })); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== VERSION; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));

@@ -86,6 +86,7 @@
     'Corrosion': function () { return panel(20, 30, 280, 140) + blobs([[150, 100, 26], [175, 90, 16], [132, 116, 12], [170, 116, 10]], '#EDEBE5') + mark(155, 102, 42); },
     'Pitting corrosion': function () { return panel(20, 30, 280, 140) + [[140, 90], [152, 104], [166, 92], [176, 110], [146, 118], [186, 96]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.5" fill="' + C.dark + '"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="none" stroke="#E8E4DA" stroke-width="2"/>'; }).join('') + mark(162, 102, 38); },
     'Filiform corrosion': function () { return panel(20, 30, 280, 140, C.paint) + '<path d="M80 100 h160" stroke="' + C.dark + '" stroke-width="2"/><path d="M110 100 q6 -20 -4 -34 M150 100 q-8 22 6 40 M190 100 q10 -18 2 -30 M220 100 q-4 20 10 32" stroke="#9A8F7A" stroke-width="3" fill="none"/>' + mark(160, 100, 46); },
+    'Intergranular corrosion': function () { return panel(20, 30, 280, 140) + '<path d="M120 70 l14 10 l-6 14 l12 8 l-4 16 M150 72 l-8 14 l10 10 l-6 18 M180 76 l10 12 l-8 12 l12 14" stroke="' + C.dark + '" stroke-width="1.6" fill="none"/>' + blobs([[150, 100, 10], [176, 112, 7]], '#EDEBE5') + mark(152, 100, 44); },
     'Exfoliation corrosion': function () { return '<path d="M30 70 H290 V130 H30 Z" fill="' + C.skin + '" stroke="' + C.edge + '"/><path d="M200 70 l18 -14 l40 0 l-12 14 M210 82 l22 -10 l36 2 l-14 10 M214 94 l20 -6 l40 4" fill="#D8D4C8" stroke="' + C.edge + '"/>' + mark(238, 80, 32); },
     'Galvanic corrosion': function () { return panel(20, 60, 280, 80) + '<rect x="120" y="40" width="80" height="40" fill="#6E7781" stroke="' + C.dark + '"/>' + label(130, 34, 'steel') + label(30, 160, 'aluminium') + blobs([[118, 84, 10], [204, 84, 10], [160, 86, 8]], '#EDEBE5') + mark(160, 82, 48); },
     'Damaged primer': function () { return panel(20, 30, 280, 140, C.primer) + '<path d="M130 80 q20 -8 40 4 q14 10 2 28 q-24 12 -44 -4 q-10 -14 2 -28" fill="#D9DFE6" stroke="#A7B3BF"/>' + mark(152, 98, 36); },
@@ -106,6 +107,6 @@
     'Fan blade damage': function () { return '<circle cx="160" cy="100" r="80" fill="#3E4A57"/><circle cx="160" cy="100" r="16" fill="#9AA6B2"/>' + [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map(function (a, i) { return '<path d="M160 100 L' + (160 + 74 * Math.cos(a * Math.PI / 180)).toFixed(1) + ' ' + (100 + 74 * Math.sin(a * Math.PI / 180)).toFixed(1) + '" stroke="' + (i === 2 ? '#C9A24A' : '#B9C3CE') + '" stroke-width="' + (i === 2 ? 7 : 9) + '"/>'; }).join('') + mark(190, 158, 22); }
   };
 
-  root.ilustracion = function (d) { var f = S[d.en]; return f ? svg(f()) : null; };
+  root.ilustracion = function (d) { var f = S[d.en]; return svg(f ? f() : panel(20, 30, 280, 140)); };
   root.ILUS_C = C;
 })(window);

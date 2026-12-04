@@ -298,7 +298,7 @@
     var k = catDef(c), lista = root.DEFECTOS.filter(function (d) { return d.cat === c; });
     cab(k.es, k.en);
     app.innerHTML = '<div class="card">' + lista.map(function (d) {
-      return '<button class="def" data-d="' + d.id + '"><div class="mini big">' + root.ilustracion(d) + '</div><div class="tx" style="flex:1"><div style="font-weight:700">' + esc(d.en) + '</div><div class="mut">' + esc(d.es) + '</div>' + (root.FOTOS[d.en] ? '<span class="tag">📷 foto real</span>' : '') + '</div><span class="mut">›</span></button>';
+      return '<button class="def" data-d="' + d.id + '"><div class="mini big">' + root.ilustracion(d) + '</div><div class="tx" style="flex:1"><div style="font-weight:700">' + esc(d.en) + '</div><div class="mut">' + esc(d.es) + '</div>' + (root.FOTOS[d.en] ? '<span class="tag">📷 ' + (root.FOTOS[d.en].elemento ? 'foto del elemento' : 'foto real') + '</span>' : '') + '</div><span class="mut">›</span></button>';
     }).join('') + '</div>';
     app.onclick = function (e) { var b = e.target.closest('[data-d]'); if (b) { S.dmodo = null; go('defecto', b.dataset.d, true); } };
   };
@@ -306,7 +306,7 @@
     var d = defecto(S.param), k = catDef(d.cat), f = root.FOTOS[d.en], modo = f ? (S.dmodo || 'foto') : 'ilus';
     cab(d.es, k.es);
     app.innerHTML = (f ? '<div class="seg full"><button data-m="foto" class="' + (modo === 'foto' ? 'on' : '') + '">📷 Foto real</button><button data-m="ilus" class="' + (modo === 'ilus' ? 'on' : '') + '">✏️ Ilustración</button></div>' : '') +
-      (modo === 'foto' ? '<div class="photo"><img src="' + esc(f.url) + '" alt="' + esc(d.en) + '" onerror="this.parentNode.innerHTML=\'<div class=&quot;mut small&quot; style=&quot;padding:30px;text-align:center&quot;>No se ha podido cargar la foto. Necesita conexión.</div>\'"></div><div class="credit">' + esc(f.pie) + '<br>Foto: ' + esc(f.autor) + ' · ' + esc(f.licencia) + ' · <a href="' + esc(f.fuente) + '" target="_blank" rel="noopener">ver ficha original</a></div>'
+      (modo === 'foto' ? (f.elemento ? '<div class="note" style="margin-bottom:8px">📷 Foto real del <b>elemento</b>, no del defecto concreto.</div>' : '') + '<div class="photo"><img src="' + esc(f.url) + '" alt="' + esc(d.en) + '" onerror="this.parentNode.innerHTML=\'<div class=&quot;mut small&quot; style=&quot;padding:30px;text-align:center&quot;>No se ha podido cargar la foto. Necesita conexión.</div>\'"></div><div class="credit">' + esc(f.pie) + '<br>Foto: ' + esc(f.autor) + ' · ' + esc(f.licencia) + ' · <a href="' + esc(f.fuente) + '" target="_blank" rel="noopener">ver ficha original</a></div>'
         : '<div class="illus">' + root.ilustracion(d) + '</div><div class="credit">Ilustración propia. El defecto está marcado en rojo.</div>') +
       '<div class="names"><div class="card name"><div><div class="l">English</div><div class="v">' + esc(d.en) + '</div></div>' + spk(d.en) + '</div><div class="card name"><div><div class="l">Español</div><div class="v">' + esc(d.es) + '</div></div></div></div>' +
       '<div class="card block"><div class="l2">Qué es</div><div>' + esc(d.desc) + '</div></div>' +
