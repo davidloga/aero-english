@@ -74,6 +74,7 @@
     ['sup', 'Corrosión filiforme', 'Filiform corrosion', 'Corrosión en forma de hilos que avanza bajo la pintura.', 'There is filiform corrosion under the paint.'],
     ['sup', 'Corrosión por exfoliación', 'Exfoliation corrosion', 'Corrosión intergranular que levanta el metal en capas, típica de perfiles extruidos de aluminio.', 'There is exfoliation corrosion on the edge of the extrusion.'],
     ['sup', 'Corrosión intergranular', 'Intergranular corrosion', 'Corrosión que avanza por los límites de grano del metal, a menudo sin apenas señales en la superficie.', 'Intergranular corrosion was found on the fitting.'],
+    ['sup', 'Corrosión por frotamiento', 'Fretting corrosion', 'Corrosión causada por pequeños movimientos repetidos entre dos superficies en contacto bajo carga.', 'There is fretting corrosion on the mating surfaces of the fitting.'],
     ['sup', 'Corrosión galvánica', 'Galvanic corrosion', 'Corrosión por contacto entre dos metales distintos en presencia de humedad, por ejemplo aluminio con acero sin aislar.', 'There is galvanic corrosion between the steel bracket and the aluminium skin.'],
     ['sup', 'Imprimación dañada', 'Damaged primer', 'La capa de imprimación está levantada o rayada y deja el metal sin protección.', 'The primer is damaged and the bare metal is exposed.'],
     ['sup', 'Pintura despegada', 'Paint peeling', 'Pérdida de adherencia de la pintura, que se levanta en escamas.', 'The paint is peeling on the access panel.'],

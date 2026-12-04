@@ -22,6 +22,16 @@
   function spk(txt, cls) { return '<button class="spk ' + (cls || '') + '" data-say="' + esc(txt) + '" aria-label="Escuchar">' + ICO_SPK + '</button>'; }
   function catDef(id) { return root.CATS_DEF.filter(function (k) { return k.id === id; })[0]; }
   function defecto(id) { return root.DEFECTOS.filter(function (x) { return x.id === id; })[0]; }
+  function fotos(d) { return (root.FOTOS || {})[d.en] || []; }
+  function fotoReal(d) { return fotos(d).filter(function (f) { return !f.ref && !f.elem; })[0] || null; }
+  function thumbDef(d, cls) { var f = fotoReal(d) || fotos(d).filter(function (x) { return !x.ref; })[0]; return f ? '<div class="' + (cls || 'mini') + ' ph"><img src="' + f.src + '" loading="lazy" alt=""></div>' : '<div class="' + (cls || 'mini') + '">' + root.ilustracion(d) + '</div>'; }
+  function credito(f) { return esc(f.autor) + ' · ' + esc(f.lic) + ' · <a href="' + esc(f.fuente) + '" target="_blank" rel="noopener">fuente</a>' + (f.mod ? ' · recortada/reducida' : ''); }
+  function visor(f, titulo) {
+    var o = document.createElement('div'); o.className = 'visor';
+    o.innerHTML = '<button class="vx" aria-label="Cerrar">✕</button><div class="vimg"><img src="' + f.src + '" alt=""></div><div class="vcap">' + (titulo ? '<b>' + esc(titulo) + '</b><br>' : '') + esc(f.pie) + '<br><span>' + credito(f) + '</span></div>';
+    o.onclick = function (e) { if (e.target.closest('.vx') || e.target === o) o.remove(); };
+    document.body.appendChild(o);
+  }
   function unidad(id) { return root.UNIDADES.filter(function (u) { return u.id === id; })[0]; }
 
   /* ---------------- voz ---------------- */
@@ -96,7 +106,7 @@
 
   function cab(t, sub) { $('#title').textContent = t; $('#subtitle').textContent = sub || ''; }
   function render() {
-    var tab = { inicio: 'inicio', curso: 'curso', unidad: 'curso', teoria: 'curso', vocab: 'curso', diploma: 'curso', frases: 'frases', tarjetas: 'herramientas', defectos: 'defectos', defecto: 'defectos', herramientas: 'herramientas', avion: 'herramientas', redactor: 'herramientas', alfabeto: 'herramientas', perfil: '' }[S.view];
+    var tab = { inicio: 'inicio', curso: 'curso', unidad: 'curso', teoria: 'curso', vocab: 'curso', diploma: 'curso', frases: 'frases', tarjetas: 'herramientas', galeria: 'herramientas', defectos: 'defectos', defecto: 'defectos', herramientas: 'herramientas', avion: 'herramientas', redactor: 'herramientas', alfabeto: 'herramientas', perfil: '' }[S.view];
     $$('#nav button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === tab); });
     $('#back').hidden = !S.stack.length;
     var r = racha(); $('#streak').textContent = '🔥 ' + r; $('#streak').classList.toggle('off', !r);
@@ -114,7 +124,7 @@
     var saludo = h < 6 ? 'Buenas noches' : h < 14 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches';
     cab(saludo + ', ' + (u.nombre || '').split(' ')[0], 'Inglés aeronáutico para calidad');
     var xpHoy = p.diario[hoy()] || 0, meta = p.meta || 30, pct = Math.min(1, xpHoy / meta);
-    var sig = siguienteUnidad(), fr = root.FRASES[diaN() % root.FRASES.length], df = root.DEFECTOS[(diaN() * 7) % root.DEFECTOS.length];
+    var sig = siguienteUnidad(), fr = root.FRASES[diaN() % root.FRASES.length], conF = root.DEFECTOS.filter(function (x) { return fotoReal(x); }), df = conF.length ? conF[diaN() % conF.length] : root.DEFECTOS[0];
     var C = 2 * Math.PI * 30;
     app.innerHTML =
       '<div class="hero"><div class="ring"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" class="r0"/><circle cx="36" cy="36" r="30" class="r1" style="stroke-dasharray:' + C + ';stroke-dashoffset:' + (C * (1 - pct)) + '"/></svg><div><b>' + xpHoy + '</b><span>/' + meta + ' XP</span></div></div>' +
@@ -123,7 +133,7 @@
       (sig ? '<div class="card cont" id="cont"><div class="kicker">Continúa tu curso</div><div class="row"><div class="uico">' + sig.ico + '</div><div style="flex:1"><div class="t">' + esc(sig.t) + '</div><div class="mut small">' + esc(nivelDe(sig).t) + '</div><div class="bar"><i style="width:' + progresoUnidad(sig) + '%"></i></div></div></div><button class="btn acc" style="margin-top:12px">Continuar</button></div>'
         : '<div class="card cont"><div class="kicker">Curso</div><div class="t">¡Has aprobado todas las unidades! 🎓</div></div>') +
       '<div class="h2">Frase del día</div><div class="card day"><div class="en">' + esc(fr.en) + '</div><div class="es">' + esc(fr.es) + '</div><div class="row" style="margin-top:10px">' + spk(fr.en) + '<button class="chip" data-slow="' + esc(fr.en) + '">🐢 Lento</button><span style="flex:1"></span><button class="star' + (esFav(fr.id) ? ' on' : '') + '" data-fav="' + fr.id + '">★</button></div></div>' +
-      '<div class="h2">Defecto del día</div><button class="card dday" data-def="' + df.id + '"><div class="dimg">' + (root.ilustracion(df) || '') + '</div><div class="dtx"><div class="kind">' + esc(catDef(df.cat).es) + '</div><div class="t">' + esc(df.en) + '</div><div class="mut">' + esc(df.es) + '</div></div></button>' +
+      '<div class="h2">Defecto del día</div><button class="card dday" data-def="' + df.id + '">' + thumbDef(df, 'dimg') + '<div class="dtx"><div class="kind">' + esc(catDef(df.cat).es) + '</div><div class="t">' + esc(df.en) + '</div><div class="mut">' + esc(df.es) + '</div></div></button>' +
       '<div class="h2">Herramientas</div><div class="tools4">' + HERR.map(function (t) { return '<button class="card tool" data-tool="' + t.id + '"><span>' + t.ico + '</span>' + esc(t.t) + '</button>'; }).join('') + '</div>';
     app.onclick = function (e) {
       if (e.target.closest('#sf')) { go('frases', { focus: 1 }); return; }
@@ -287,33 +297,45 @@
     if (!c) {
       app.innerHTML = '<div class="grid">' + root.CATS_DEF.map(function (k) {
         var ds = root.DEFECTOS.filter(function (d) { return d.cat === k.id; });
-        return '<button class="card tile2" data-c="' + k.id + '"><div class="timg">' + root.ilustracion(ds[0]) + '</div><div class="tb"><div class="t">' + k.ico + ' ' + esc(k.es) + '</div><div class="e">' + esc(k.en) + ' · ' + ds.length + '</div></div></button>';
+        var tiene = function (d, f) { return fotos(d).some(f); }, dp = ds.filter(function (d) { return tiene(d, function (x) { return !x.ref && !x.elem && !x.noaero; }); })[0] || ds.filter(function (d) { return tiene(d, function (x) { return !x.ref && !x.noaero; }); })[0] || ds.filter(function (d) { return tiene(d, function (x) { return !x.ref; }); })[0] || ds[0];
+        return '<button class="card tile2" data-c="' + k.id + '">' + thumbDef(dp, 'timg') + '<div class="tb"><div class="t">' + k.ico + ' ' + esc(k.es) + '</div><div class="e">' + esc(k.en) + ' · ' + ds.length + '</div></div></button>';
       }).join('') + '</div><button class="btn ghost" id="qd" style="margin-top:14px">🎯 Reto: ¿qué defecto es?</button>';
       app.onclick = function (e) {
         var b = e.target.closest('[data-c]'); if (b) return go('defectos', b.dataset.c, true);
-        if (e.target.closest('#qd')) iniciarLeccion(null, { titulo: 'Reto de defectología', cola: shuffle(root.DEFECTOS).slice(0, 10).map(function (d) { return { tipo: 'imagen', item: { id: d.id, en: d.en, es: d.es, tipo: 'term', img: d.id } }; }) });
+        if (e.target.closest('#qd')) iniciarLeccion(null, { titulo: 'Reto de defectología', cola: shuffle(root.DEFECTOS.filter(function (d) { return fotoReal(d); }).concat(shuffle(root.DEFECTOS.filter(function (d) { return !fotoReal(d); })).slice(0, 3))).slice(0, 10).map(function (d) { return { tipo: 'imagen', item: { id: d.id, en: d.en, es: d.es, tipo: 'term', img: d.id } }; }) });
       };
       return;
     }
     var k = catDef(c), lista = root.DEFECTOS.filter(function (d) { return d.cat === c; });
     cab(k.es, k.en);
     app.innerHTML = '<div class="card">' + lista.map(function (d) {
-      return '<button class="def" data-d="' + d.id + '"><div class="mini big">' + root.ilustracion(d) + '</div><div class="tx" style="flex:1"><div style="font-weight:700">' + esc(d.en) + '</div><div class="mut">' + esc(d.es) + '</div>' + (root.FOTOS[d.en] ? '<span class="tag">📷 ' + (root.FOTOS[d.en].elemento ? 'foto del elemento' : 'foto real') + '</span>' : '') + '</div><span class="mut">›</span></button>';
+      var n = fotos(d).length;
+      return '<button class="def" data-d="' + d.id + '">' + thumbDef(d, 'mini big') + '<div class="tx" style="flex:1"><div style="font-weight:700">' + esc(d.en) + '</div><div class="mut">' + esc(d.es) + '</div>' + (n ? '<span class="tag">📷 ' + n + ' foto' + (n > 1 ? 's' : '') + '</span>' : '') + '</div><span class="mut">›</span></button>';
     }).join('') + '</div>';
     app.onclick = function (e) { var b = e.target.closest('[data-d]'); if (b) { S.dmodo = null; go('defecto', b.dataset.d, true); } };
   };
   V.defecto = function () {
-    var d = defecto(S.param), k = catDef(d.cat), f = root.FOTOS[d.en], modo = f ? (S.dmodo || 'foto') : 'ilus';
+    var d = defecto(S.param), k = catDef(d.cat), fs = fotos(d), modo = fs.length ? (S.dmodo || 'foto') : 'ilus';
     cab(d.es, k.es);
-    app.innerHTML = (f ? '<div class="seg full"><button data-m="foto" class="' + (modo === 'foto' ? 'on' : '') + '">📷 Foto real</button><button data-m="ilus" class="' + (modo === 'ilus' ? 'on' : '') + '">✏️ Ilustración</button></div>' : '') +
-      (modo === 'foto' ? (f.elemento ? '<div class="note" style="margin-bottom:8px">📷 Foto real del <b>elemento</b>, no del defecto concreto.</div>' : '') + '<div class="photo"><img src="' + esc(f.url) + '" alt="' + esc(d.en) + '" onerror="this.parentNode.innerHTML=\'<div class=&quot;mut small&quot; style=&quot;padding:30px;text-align:center&quot;>No se ha podido cargar la foto. Necesita conexión.</div>\'"></div><div class="credit">' + esc(f.pie) + '<br>Foto: ' + esc(f.autor) + ' · ' + esc(f.licencia) + ' · <a href="' + esc(f.fuente) + '" target="_blank" rel="noopener">ver ficha original</a></div>'
-        : '<div class="illus">' + root.ilustracion(d) + '</div><div class="credit">Ilustración propia. El defecto está marcado en rojo.</div>') +
+    var media;
+    if (modo === 'foto') {
+      media = '<div class="gal" id="gal">' + fs.map(function (f, i) {
+        return '<figure class="slide" data-i="' + i + '"><div class="gimg"><img src="' + f.src + '" alt="' + esc(d.en) + '" ' + (i ? 'loading="lazy"' : '') + '><span class="zoom">⤢</span></div>' +
+          '<figcaption>' + (f.ref ? '<span class="badge2 ref">Referencia FAA</span>' : f.elem ? '<span class="badge2">Foto del elemento</span>' : '<span class="badge2 ok">Foto del defecto</span>') + (f.noaero ? '<span class="badge2">No aeronáutica</span>' : '') +
+          '<div>' + esc(f.pie) + '</div><div class="credit">' + credito(f) + '</div></figcaption></figure>';
+      }).join('') + '</div>' + (fs.length > 1 ? '<div class="dots" id="gdots">' + fs.map(function (_, i) { return '<i class="' + (i ? '' : 'on') + '"></i>'; }).join('') + '</div>' : '');
+    } else media = '<div class="illus">' + root.ilustracion(d) + '</div><div class="credit">Ilustración esquemática propia. El defecto está marcado en rojo.</div>';
+    app.innerHTML = (fs.length ? '<div class="seg full"><button data-m="foto" class="' + (modo === 'foto' ? 'on' : '') + '">📷 Fotos (' + fs.length + ')</button><button data-m="ilus" class="' + (modo === 'ilus' ? 'on' : '') + '">✏️ Esquema</button></div>' : '') + media +
       '<div class="names"><div class="card name"><div><div class="l">English</div><div class="v">' + esc(d.en) + '</div></div>' + spk(d.en) + '</div><div class="card name"><div><div class="l">Español</div><div class="v">' + esc(d.es) + '</div></div></div></div>' +
       '<div class="card block"><div class="l2">Qué es</div><div>' + esc(d.desc) + '</div></div>' +
       '<div class="card block"><div class="l2">Cómo redactarlo</div><div class="row" style="margin-top:4px"><div style="flex:1;font-weight:600">' + esc(d.ej) + '</div>' + spk(d.ej) + '</div></div>' +
+      '<p class="small mut" style="margin:10px 4px 0">Material formativo: la aceptación o el rechazo siempre se decide contra el plano, la norma o el manual aplicable.</p>' +
       '<button class="btn ghost" id="red" style="margin-top:12px">✍️ Redactar este hallazgo</button>';
+    var g = $('#gal');
+    if (g) g.addEventListener('scroll', function () { var i = Math.round(g.scrollLeft / g.clientWidth); $$('#gdots i').forEach(function (x, k) { x.classList.toggle('on', k === i); }); }, { passive: true });
     app.onclick = function (e) {
       var m = e.target.closest('[data-m]'); if (m) { S.dmodo = m.dataset.m; render(); return; }
+      var sl = e.target.closest('.gimg'); if (sl) { visor(fs[+sl.parentNode.dataset.i], d.en); return; }
       if (e.target.closest('#red')) go('redactor', { def: d.id }, true);
     };
   };
@@ -323,12 +345,27 @@
     { id: 'avion', ico: '✈️', t: 'Avión interactivo', d: 'Toca cada zona y aprende su nombre' },
     { id: 'redactor', ico: '✍️', t: 'Redactor de hallazgos', d: 'Escribe el hallazgo en inglés en segundos' },
     { id: 'alfabeto', ico: '🔤', t: 'Alfabeto y números', d: 'Deletreo OTAN, part numbers y medidas' },
-    { id: 'tarjetas', ico: '🃏', t: 'Tarjetas de repaso', d: 'Repasa frases y vocabulario' }
+    { id: 'tarjetas', ico: '🃏', t: 'Tarjetas de repaso', d: 'Repasa frases y vocabulario' },
+    { id: 'galeria', ico: '📷', t: 'Galería técnica', d: 'Herramientas, partes del avión y procesos' }
   ];
   V.herramientas = function () {
     cab('Herramientas', 'Para usar en el día a día');
     app.innerHTML = HERR.map(function (t) { return '<button class="card htool" data-tool="' + t.id + '"><span class="hi">' + t.ico + '</span><div style="flex:1;text-align:left"><div class="t">' + esc(t.t) + '</div><div class="mut small">' + esc(t.d) + '</div></div><span class="mut">›</span></button>'; }).join('');
     app.onclick = function (e) { var t = e.target.closest('[data-tool]'); if (t) { if (t.dataset.tool === 'tarjetas') S.tj = null; go(t.dataset.tool, null, true); } };
+  };
+
+  /* ----- Galería ----- */
+  V.galeria = function () {
+    var sec = S.gs || 'her', G = root.GALERIA || {}, nombres = { her: 'Herramientas', par: 'Partes del avión', pro: 'Procesos' };
+    cab('Galería técnica', 'Fotos reales con su nombre en inglés');
+    app.innerHTML = '<div class="seg full">' + Object.keys(nombres).map(function (k) { return '<button data-gs="' + k + '" class="' + (k === sec ? 'on' : '') + '">' + nombres[k] + '</button>'; }).join('') + '</div>' +
+      '<div class="ggrid">' + (G[sec] || []).map(function (f, i) { return '<div class="card gcard"><button class="gph" data-g="' + i + '"><img src="' + f.src + '" loading="lazy" alt=""></button><div class="gtx"><div><div class="t">' + esc(f.en) + '</div><div class="mut small">' + esc(f.es) + '</div></div>' + spk(f.en) + '</div></div>'; }).join('') + '</div>' +
+      '<button class="btn acc" id="gq" style="margin-top:14px">🎯 Reto: ¿cómo se llama en inglés?</button>';
+    app.onclick = function (e) {
+      var b = e.target.closest('[data-gs]'); if (b) { S.gs = b.dataset.gs; return render(); }
+      var g = e.target.closest('[data-g]'); if (g) { var f = G[sec][+g.dataset.g]; return visor(f, f.en + ' · ' + f.es); }
+      if (e.target.closest('#gq')) { var it = G[sec].map(function (f) { return { id: 'g' + hash(f.en), en: f.en, es: f.es, tipo: 'term', foto: f.src }; }); iniciarLeccion(null, { titulo: 'Reto · ' + nombres[sec], cola: shuffle(it).slice(0, 10).map(function (x) { return { tipo: 'imagen', item: x, pool: it }; }) }); }
+    };
   };
 
   /* ----- Avión interactivo ----- */
@@ -337,13 +374,17 @@
     cab('Avión interactivo', A.vistas[vista].t);
     app.innerHTML = '<div class="seg full">' + Object.keys(A.vistas).map(function (k) { return '<button data-vw="' + k + '" class="' + (k === vista ? 'on' : '') + '">' + { planta: 'Planta', perfil: 'Perfil', estructura: 'Estructura' }[k] + '</button>'; }).join('') + '</div>' +
       '<div class="card plane" id="plane">' + A.vistas[vista].svg + '</div>' +
-      '<div id="pinfo">' + (reto ? '' : '<div class="card block mut" style="text-align:center">Toca una zona del dibujo</div>') + '</div>' +
+      (reto ? '' : '<div class="row" style="justify-content:space-between;margin:8px 2px 0"><span class="small mut">Toca una zona del plano</span><button class="chip' + (S.etq ? ' on' : '') + '" id="etq">Nombres en inglés</button></div>') +
+      '<div id="pinfo"></div>' +
       '<button class="btn ' + (reto ? 'ghost' : 'acc') + '" id="rt" style="margin-top:10px">' + (reto ? 'Salir del reto' : '🎯 Modo reto: «Toca el…»') + '</button>';
     var partes = []; $$('#plane [data-p]').forEach(function (el) { if (partes.indexOf(el.dataset.p) < 0) partes.push(el.dataset.p); });
+    if (S.etq && !reto) { var sv = $('#plane svg'), hechos = {}; $$('#plane [data-p]').forEach(function (el) { var id = el.dataset.p; if (hechos[id]) return; hechos[id] = 1; try { var bb = el.getBBox(); var t = document.createElementNS('http://www.w3.org/2000/svg', 'text'); t.setAttribute('x', bb.x + bb.width / 2); t.setAttribute('y', bb.y + bb.height / 2 + 2.5); t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', 'tag-l'); t.textContent = A.partes[id][0].split(' (')[0].split(' / ')[0]; sv.appendChild(t); } catch (er) {} }); }
     function info(id) {
       var p = A.partes[id];
       $$('#plane [data-p]').forEach(function (el) { el.classList.toggle('hl', el.dataset.p === id); });
-      $('#pinfo').innerHTML = '<div class="card name"><div><div class="l">English</div><div class="v">' + esc(p[0]) + '</div><div class="mut">' + esc(p[1]) + '</div></div>' + spk(p[0]) + '</div><div class="card block small">' + esc(p[2]) + '</div>';
+      var fp = ((root.GALERIA || {}).par || []).filter(function (f) { return f.parte === id; })[0];
+      $('#pinfo').innerHTML = '<div class="card name"><div><div class="l">English</div><div class="v">' + esc(p[0]) + '</div><div class="mut">' + esc(p[1]) + '</div></div>' + spk(p[0]) + '</div>' + (fp ? '<button class="card pphoto" id="pph"><img src="' + fp.src + '" alt=""><span>📷 Foto real</span></button>' : '') + '<div class="card block small">' + esc(p[2]) + '</div>';
+      if (fp) $('#pph').onclick = function () { visor(fp, p[0] + ' · ' + p[1]); };
       hablar(p[0]);
     }
     function nuevaPregunta() {
@@ -367,6 +408,7 @@
     app.onclick = function (e) {
       var v = e.target.closest('[data-vw]'); if (v) { S.av = v.dataset.vw; if (S.reto) S.reto = { n: 0, ok: 0 }; return render(); }
       if (e.target.closest('#rt')) { S.reto = S.reto ? null : { n: 0, ok: 0 }; render(); }
+      if (e.target.closest('#etq')) { S.etq = !S.etq; render(); }
     };
   };
 
@@ -518,6 +560,11 @@
       '<div class="body">' + body + '</div><div id="foot"><button class="btn" id="chk" ' + (puede ? '' : 'disabled') + '>Comprobar</button></div></div>';
     $('#lx').onclick = function () { if (L.i === 0 || root.confirm('¿Salir? Perderás el avance de esta ' + (L.opt.examen ? 'prueba' : 'lección') + '.')) cerrarLeccion(); };
   }
+  function imgItem(it) {
+    if (it.foto) return '<img src="' + it.foto + '" alt="">';
+    var d = defecto(it.img), f = fotoReal(d);
+    return f ? '<img src="' + f.src + '" alt="">' : root.ilustracion(d);
+  }
   function opciones(ops) { return '<div class="opts">' + ops.map(function (o, k) { return '<button class="opt" data-k="' + k + '">' + esc(o) + '</button>'; }).join('') + '</div>'; }
   function pintarEjercicio() {
     var e = L.cola[L.i]; if (!e) return finLeccion();
@@ -531,9 +578,9 @@
     }
     if (e.tipo === 'es2en' || e.tipo === 'en2es' || e.tipo === 'escucha' || e.tipo === 'imagen') {
       var cq = e.tipo === 'es2en' ? 'es' : 'en', ca = e.tipo === 'en2es' ? 'es' : 'en';
-      var ops = shuffle([it[ca]].concat(distractores(it, ca, 3)));
+      var ops = shuffle([it[ca]].concat(e.pool ? shuffle(e.pool.filter(function (x) { return x[ca] !== it[ca]; })).slice(0, 3).map(function (x) { return x[ca]; }) : distractores(it, ca, 3)));
       var cab2 = e.tipo === 'escucha' ? '<div class="q">Escucha y elige lo que has oído</div><button class="bigspk" id="play">' + ICO_SPK + '</button><div style="text-align:center;margin:-12px 0 16px"><button class="chip" id="slow">🐢 Más despacio</button></div>'
-        : e.tipo === 'imagen' ? '<div class="q">¿Qué defecto es?</div><div class="qimg">' + root.ilustracion(defecto(it.img)) + '</div>'
+        : e.tipo === 'imagen' ? '<div class="q">' + (it.foto ? '¿Cómo se llama en inglés?' : '¿Qué defecto es?') + '</div><div class="qimg">' + imgItem(it) + '</div>'
           : '<div class="q">' + (e.tipo === 'es2en' ? 'Elige la traducción en inglés' : '¿Qué significa?') + '</div><div class="prompt">' + (cq === 'en' ? spk(it.en) : '') + '<div class="p">' + esc(it[cq]) + '</div></div>';
       marco(cab2 + opciones(ops));
       if (e.tipo === 'escucha') { setTimeout(function () { hablar(it.en); }, 250); $('#play').onclick = function () { hablar(it.en); }; $('#slow').onclick = function () { hablar(it.en, true); }; }
