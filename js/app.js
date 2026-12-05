@@ -7,6 +7,9 @@
   var app = $('#app'), layer = $('#layer');
   var S = { view: 'inicio', stack: [], cat: 'all', orden: 'es', soloFavs: false, q: '' };
   var AJ = Store.ls('ajustes') || { acento: 'en-GB', lenta: false };
+  var mq = root.matchMedia ? root.matchMedia('(prefers-color-scheme: dark)') : null;
+  function aplicarTema() { var t = AJ.tema || 'auto', d = t === 'dark' || (t === 'auto' && mq && mq.matches); document.documentElement.classList.toggle('dark', d); var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = '#1E252D'; }
+  aplicarTema(); if (mq && mq.addEventListener) mq.addEventListener('change', aplicarTema);
 
   /* ---------------- utilidades ---------------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -768,11 +771,13 @@
       (dips.length ? '<div class="h2">Certificados</div><div class="card list">' + dips.map(function (n) { return '<button class="it" data-dip="' + n.id + '" style="width:100%;text-align:left"><div class="tx"><div class="a">' + ICO('award') + '' + esc(n.t) + '</div><div class="b">' + esc(p.diplomas[n.id]) + '</div></div><span class="mut">›</span></button>'; }).join('') + '</div>' : '') +
       '<div class="h2">Audio</div><div class="card"><div class="rowl"><span>Acento</span><div class="seg"><button data-ac="en-GB" class="' + (AJ.acento === 'en-GB' ? 'on' : '') + '">Británico</button><button data-ac="en-US" class="' + (AJ.acento === 'en-US' ? 'on' : '') + '">Americano</button></div></div>' +
       '<div class="rowl"><span>Velocidad</span><div class="seg"><button data-vel="0" class="' + (!AJ.lenta ? 'on' : '') + '">Normal</button><button data-vel="1" class="' + (AJ.lenta ? 'on' : '') + '">Lenta</button></div></div><div class="rowl"><span>Probar voz</span>' + spk('The inspection has been accepted.') + '</div></div>' +
+      '<div class="h2">Apariencia</div><div class="card"><div class="rowl"><span>Tema</span><div class="seg">' + [['light', 'Claro'], ['dark', 'Oscuro'], ['auto', 'Automático']].map(function (o) { return '<button data-tema="' + o[0] + '" class="' + ((AJ.tema || 'auto') === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div></div></div>' +
       '<div class="h2">Objetivo diario</div><div class="card"><div class="rowl"><span>XP al día</span><div class="seg">' + [10, 30, 50].map(function (m) { return '<button data-meta="' + m + '" class="' + ((p.meta || 30) === m ? 'on' : '') + '">' + m + '</button>'; }).join('') + '</div></div></div>' +
       '<div class="h2">Contenido</div><div class="card block small">Las frases, la teoría y las ilustraciones son de elaboración propia, con terminología técnica general. No contiene documentación de ninguna empresa. Las fotos reales proceden de Wikimedia Commons, son de dominio público o de licencia libre y llevan su autor y fuente.</div>' +
       '<div style="margin-top:18px"><button class="btn ghost" id="out">Cerrar sesión</button></div><p class="small mut" style="text-align:center;margin-top:16px">Versión ' + esc(root.APP_VERSION) + '</p>';
     app.onclick = function (e) {
       var a = e.target.closest('[data-ac]'); if (a) { AJ.acento = a.dataset.ac; Store.ls('ajustes', AJ); render(); hablar('Good morning. Ready for inspection.'); return; }
+      var tm = e.target.closest('[data-tema]'); if (tm) { AJ.tema = tm.dataset.tema; Store.ls('ajustes', AJ); aplicarTema(); render(); return; }
       var v = e.target.closest('[data-vel]'); if (v) { AJ.lenta = v.dataset.vel === '1'; Store.ls('ajustes', AJ); render(); return; }
       var m = e.target.closest('[data-meta]'); if (m) { P().meta = +m.dataset.meta; Store.save(); render(); return; }
       var d = e.target.closest('[data-dip]'); if (d) return go('diploma', d.dataset.dip, true);
