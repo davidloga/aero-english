@@ -345,26 +345,6 @@ window.FOTOS = {
 "fuente": "https://www.dvidshub.net/image/133496/heavy-metal-airmen",
 "mod": true,
 "elem": 1
-},
-{
-"src": "img/f/038.jpg",
-"pie": "Junta de sellante defectuosa.",
-"autor": "ver ficha original",
-"lic": "Licencia libre (ver ficha)",
-"fuente": "https://commons.wikimedia.org/wiki/File:How_joint3.jpg",
-"mod": true,
-"noaero": 1
-}
-],
-"Air bubbles / porosity": [
-{
-"src": "img/f/039.jpg",
-"pie": "Burbujas y poros en un recubrimiento.",
-"autor": "Leehitchens",
-"lic": "CC BY-SA 3.0",
-"fuente": "https://commons.wikimedia.org/wiki/File:Bubbles_in_conformal_coating.png",
-"mod": true,
-"noaero": 1
 }
 ],
 "Lack of adhesion / disbond": [
@@ -375,17 +355,6 @@ window.FOTOS = {
 "lic": "Public Domain (U.S. Department of Defense)",
 "fuente": "https://www.dvidshub.net/image/1814084/to-work-in-tight-places",
 "mod": true
-}
-],
-"Excess sealant": [
-{
-"src": "img/f/041.jpg",
-"pie": "Exceso y espesor irregular de sellante.",
-"autor": "Achim Hering",
-"lic": "Public Domain",
-"fuente": "https://commons.wikimedia.org/wiki/File:How_clusterf.jpg",
-"mod": true,
-"noaero": 1
 }
 ],
 "No squeeze-out": [
@@ -399,18 +368,6 @@ window.FOTOS = {
 "elem": 1
 }
 ],
-"Expired sealant": [
-{
-"src": "img/f/043.jpg",
-"pie": "Cartucho de sellante con su etiqueta: comprueba lote y caducidad.",
-"autor": "ver ficha original",
-"lic": "Licencia libre (ver ficha)",
-"fuente": "https://commons.wikimedia.org/wiki/File:Adhesive_sealant_in_aluminium_cartridge_packaging.jpg",
-"mod": true,
-"elem": 1,
-"noaero": 1
-}
-],
 "FOD (foreign object debris)": [
 {
 "src": "img/f/044.jpg",
@@ -419,17 +376,6 @@ window.FOTOS = {
 "lic": "Public Domain (U.S. Department of Defense)",
 "fuente": "https://www.dvidshub.net/image/8209211/fod-walk",
 "mod": true
-}
-],
-"Swarf / metal chips": [
-{
-"src": "img/f/045.jpg",
-"pie": "Virutas metálicas.",
-"autor": "Flygklubben",
-"lic": "CC BY-SA 4.0",
-"fuente": "https://commons.wikimedia.org/wiki/File:Metal_shavings.jpg",
-"mod": true,
-"noaero": 1
 }
 ],
 "Lost tool": [

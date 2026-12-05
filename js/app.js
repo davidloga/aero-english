@@ -106,10 +106,10 @@
 
   function cab(t, sub) { $('#title').textContent = t; $('#subtitle').textContent = sub || ''; }
   function render() {
-    var tab = { inicio: 'inicio', curso: 'curso', unidad: 'curso', teoria: 'curso', vocab: 'curso', diploma: 'curso', frases: 'frases', tarjetas: 'herramientas', galeria: 'herramientas', defectos: 'defectos', defecto: 'defectos', herramientas: 'herramientas', avion: 'herramientas', redactor: 'herramientas', alfabeto: 'herramientas', perfil: '' }[S.view];
+    var tab = { inicio: 'inicio', curso: 'curso', unidad: 'curso', teoria: 'curso', vocab: 'curso', diploma: 'curso', consulta: 'consulta', tarjetas: 'herramientas', galeria: 'herramientas', conversor: 'herramientas', defectos: 'defectos', defecto: 'defectos', herramientas: 'herramientas', avion: 'herramientas', redactor: 'herramientas', alfabeto: 'herramientas', perfil: '' }[S.view];
     $$('#nav button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === tab); });
     $('#back').hidden = !S.stack.length;
-    var r = racha(); $('#streak').textContent = '🔥 ' + r; $('#streak').classList.toggle('off', !r);
+    var r = racha(); $('#streak').innerHTML = ICO('flame') + r; $('#streak').classList.toggle('off', !r);
     var u = Store.user || {}; $('#avatar').textContent = (u.nombre || '?').trim().split(/\s+/).map(function (x) { return x[0]; }).slice(0, 2).join('').toUpperCase();
     document.body.dataset.view = S.view;
     var az = $('.az'); if (az) az.remove();
@@ -128,20 +128,20 @@
     var C = 2 * Math.PI * 30;
     app.innerHTML =
       '<div class="hero"><div class="ring"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" class="r0"/><circle cx="36" cy="36" r="30" class="r1" style="stroke-dasharray:' + C + ';stroke-dashoffset:' + (C * (1 - pct)) + '"/></svg><div><b>' + xpHoy + '</b><span>/' + meta + ' XP</span></div></div>' +
-      '<div class="hx"><div class="ht">' + (pct >= 1 ? '¡Objetivo de hoy cumplido!' : 'Objetivo diario') + '</div><div class="hs">🔥 ' + racha() + ' días seguidos · ' + (p.xp || 0) + ' XP en total</div></div></div>' +
+      '<div class="hx"><div class="ht">' + (pct >= 1 ? '¡Objetivo de hoy cumplido!' : 'Objetivo diario') + '</div><div class="hs">' + ICO('flame') + '' + racha() + ' días seguidos · ' + (p.xp || 0) + ' XP en total</div></div></div>' +
       '<button class="searchfake" id="sf"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>¿Cómo se dice…? Busca en español o en inglés</button>' +
-      (sig ? '<div class="card cont" id="cont"><div class="kicker">Continúa tu curso</div><div class="row"><div class="uico">' + sig.ico + '</div><div style="flex:1"><div class="t">' + esc(sig.t) + '</div><div class="mut small">' + esc(nivelDe(sig).t) + '</div><div class="bar"><i style="width:' + progresoUnidad(sig) + '%"></i></div></div></div><button class="btn acc" style="margin-top:12px">Continuar</button></div>'
-        : '<div class="card cont"><div class="kicker">Curso</div><div class="t">¡Has aprobado todas las unidades! 🎓</div></div>') +
-      '<div class="h2">Frase del día</div><div class="card day"><div class="en">' + esc(fr.en) + '</div><div class="es">' + esc(fr.es) + '</div><div class="row" style="margin-top:10px">' + spk(fr.en) + '<button class="chip" data-slow="' + esc(fr.en) + '">🐢 Lento</button><span style="flex:1"></span><button class="star' + (esFav(fr.id) ? ' on' : '') + '" data-fav="' + fr.id + '">★</button></div></div>' +
+      (sig ? '<div class="card cont" id="cont"><div class="kicker">Continúa tu curso</div><div class="row"><div class="uico">' + ICO(sig.ico) + '</div><div style="flex:1"><div class="t">' + esc(sig.t) + '</div><div class="mut small">' + esc(nivelDe(sig).t) + '</div><div class="bar"><i style="width:' + progresoUnidad(sig) + '%"></i></div></div></div><button class="btn acc" style="margin-top:12px">Continuar</button></div>'
+        : '<div class="card cont"><div class="kicker">Curso</div><div class="t">¡Has aprobado todas las unidades! ' + ICO('award') + '</div></div>') +
+      '<div class="h2">Frase del día</div><div class="card day"><div class="en">' + esc(fr.en) + '</div><div class="es">' + esc(fr.es) + '</div><div class="row" style="margin-top:10px">' + spk(fr.en) + '<button class="chip" data-slow="' + esc(fr.en) + '">' + ICO('slow') + 'Lento</button><span style="flex:1"></span><button class="star' + (esFav(fr.id) ? ' on' : '') + '" data-fav="' + fr.id + '">' + ICO('star') + '</button></div></div>' +
       '<div class="h2">Defecto del día</div><button class="card dday" data-def="' + df.id + '">' + thumbDef(df, 'dimg') + '<div class="dtx"><div class="kind">' + esc(catDef(df.cat).es) + '</div><div class="t">' + esc(df.en) + '</div><div class="mut">' + esc(df.es) + '</div></div></button>' +
-      '<div class="h2">Herramientas</div><div class="tools4">' + HERR.map(function (t) { return '<button class="card tool" data-tool="' + t.id + '"><span>' + t.ico + '</span>' + esc(t.t) + '</button>'; }).join('') + '</div>';
+      '<div class="h2">Herramientas</div><div class="tools4">' + HERR.map(function (t) { return '<button class="card tool" data-tool="' + t.id + '"><span>' + ICO(t.ico) + '</span>' + esc(t.t) + '</button>'; }).join('') + '</div>';
     app.onclick = function (e) {
-      if (e.target.closest('#sf')) { go('frases', { focus: 1 }); return; }
+      if (e.target.closest('#sf')) { S.cseg = 'fra'; go('consulta', { focus: 1 }); return; }
       if (e.target.closest('#cont') && sig) return go('unidad', sig.id, true);
       var s = e.target.closest('[data-slow]'); if (s) return hablar(s.dataset.slow, true);
       var f = e.target.closest('[data-fav]'); if (f) { var on = toggleFav(f.dataset.fav); f.classList.toggle('on', on); toast(on ? 'Guardada en favoritas' : 'Quitada de favoritas'); return; }
       var d = e.target.closest('[data-def]'); if (d) return go('defecto', d.dataset.def, true);
-      var t = e.target.closest('[data-tool]'); if (t) return go(t.dataset.tool, null, true);
+      var t = e.target.closest('[data-tool]'); if (t) return abrirTool(t.dataset.tool);
     };
   };
   function nivelDe(u) { return root.NIVELES.filter(function (n) { return n.id === u.nivel; })[0]; }
@@ -149,16 +149,16 @@
   /* ======================= CURSO ======================= */
   V.curso = function () {
     cab('Curso', 'Del nivel básico al avanzado');
-    var h = '<div class="cstats"><div><b>' + root.UNIDADES.filter(function (u) { return UP(u.id).e >= 80; }).length + '/' + root.UNIDADES.length + '</b><span>unidades aprobadas</span></div><div><b>' + Object.keys(P().diplomas).length + '</b><span>diplomas</span></div><div><b>' + (P().xp || 0) + '</b><span>XP</span></div></div>';
+    var h = '<div class="cstats"><div><b>' + root.UNIDADES.filter(function (u) { return UP(u.id).e >= 80; }).length + '/' + root.UNIDADES.length + '</b><span>unidades aprobadas</span></div><div><b>' + Object.keys(P().diplomas).length + '</b><span>certificados</span></div><div><b>' + (P().xp || 0) + '</b><span>XP</span></div></div>';
     root.NIVELES.forEach(function (n) {
       var us = root.UNIDADES.filter(function (u) { return u.nivel === n.id; }), ok = us.filter(function (u) { return UP(u.id).e >= 80; }).length;
       h += '<div class="lvl" style="--lc:' + n.color + '"><div class="lh"><div><div class="lt">' + esc(n.t) + '</div><div class="ls">' + esc(n.sub) + '</div></div><div class="lp">' + ok + '/' + us.length + '</div></div>';
       us.forEach(function (u) {
         var pr = progresoUnidad(u), up = UP(u.id);
-        h += '<button class="card unit2" data-u="' + u.id + '"><div class="uico">' + u.ico + '</div><div style="flex:1;min-width:0;text-align:left"><div class="t">' + esc(u.t) + '</div><div class="mut small">' + esc(u.d) + '</div><div class="bar"><i style="width:' + pr + '%"></i></div></div>' +
+        h += '<button class="card unit2" data-u="' + u.id + '"><div class="uico">' + ICO(u.ico) + '</div><div style="flex:1;min-width:0;text-align:left"><div class="t">' + esc(u.t) + '</div><div class="mut small">' + esc(u.d) + '</div><div class="bar"><i style="width:' + pr + '%"></i></div></div>' +
           (up.e >= 80 ? '<span class="badge ok">✓ ' + up.e + '%</span>' : '<span class="badge">' + pr + '%</span>') + '</button>';
       });
-      h += (ok === us.length ? '<button class="btn acc" data-dip="' + n.id + '" style="margin-top:8px">🎓 Ver diploma</button>' : '<div class="lock small">🎓 Aprueba los ' + us.length + ' exámenes para obtener el diploma</div>') + '</div>';
+      h += (ok === us.length ? '<button class="btn acc" data-dip="' + n.id + '" style="margin-top:8px">' + ICO('award') + 'Ver certificado</button>' : '<div class="lock small">' + ICO('award') + 'Aprueba los ' + us.length + ' exámenes para obtener el certificado</div>') + '</div>';
     });
     app.innerHTML = h;
     app.onclick = function (e) {
@@ -171,13 +171,13 @@
     var u = unidad(S.param), up = UP(u.id), L = leccionesUnidad(u), n = nivelDe(u);
     cab(u.t, n.t);
     var hechas = Object.keys(up.l).length;
-    app.innerHTML = '<div class="uhead" style="--lc:' + n.color + '"><div class="uico big">' + u.ico + '</div><div><div class="t">' + esc(u.t) + '</div><div class="small">' + esc(u.d) + '</div></div></div>' +
+    app.innerHTML = '<div class="uhead" style="--lc:' + n.color + '"><div class="uico big">' + ICO(u.ico) + '</div><div><div class="t">' + esc(u.t) + '</div><div class="small">' + esc(u.d) + '</div></div></div>' +
       '<div class="steps">' +
-      step(1, '📖', 'Teoría', u.teoria.length + ' fichas', up.t, 'teo') +
-      step(2, '🗂️', 'Vocabulario', u.vocab.length + ' palabras con audio', false, 'voc') +
-      '<div class="card stepc"><div class="sn ' + (hechas === L.length ? 'ok' : '') + '">' + (hechas === L.length ? '✓' : 3) + '</div><div style="flex:1"><div class="t">🎯 Práctica</div><div class="mut small">' + hechas + ' de ' + L.length + ' lecciones</div><div class="lessons">' +
+      step(1, '' + ICO('book') + '', 'Teoría', u.teoria.length + ' fichas', up.t, 'teo') +
+      step(2, '' + ICO('list') + '', 'Vocabulario', u.vocab.length + ' palabras con audio', false, 'voc') +
+      '<div class="card stepc"><div class="sn ' + (hechas === L.length ? 'ok' : '') + '">' + (hechas === L.length ? '✓' : 3) + '</div><div style="flex:1"><div class="t">' + ICO('target') + 'Práctica</div><div class="mut small">' + hechas + ' de ' + L.length + ' lecciones</div><div class="lessons">' +
       L.map(function (l, i) { var nx = -1; for (var k = 0; k < L.length; k++) if (!up.l[k]) { nx = k; break; } return '<button class="les ' + (up.l[i] ? 'done' : (i === nx ? 'next' : '')) + '" data-l="' + i + '">' + (up.l[i] ? '✓' : i + 1) + '</button>'; }).join('') + '</div></div></div>' +
-      step(4, '📝', 'Examen de la unidad', up.e ? 'Mejor nota: ' + up.e + '%' + (up.e >= 80 ? ' · Aprobado' : ' · Necesitas 80%') : '10 preguntas · aprueba con 80%', up.e >= 80, 'exa') +
+      step(4, '' + ICO('file') + '', 'Examen de la unidad', up.e ? 'Mejor nota: ' + up.e + '%' + (up.e >= 80 ? ' · Aprobado' : ' · Necesitas 80%') : '10 preguntas · aprueba con 80%', up.e >= 80, 'exa') +
       '</div>';
     app.onclick = function (e) {
       var s = e.target.closest('[data-step]');
@@ -222,17 +222,21 @@
 
   V.diploma = function () {
     var n = root.NIVELES.filter(function (x) { return x.id === S.param; })[0], f = P().diplomas[n.id], u = Store.user || {};
-    cab('Diploma', n.t);
-    app.innerHTML = '<div class="dip" style="--lc:' + n.color + '"><div class="seal">🎓</div><div class="k">Diploma de aprovechamiento</div><div class="nm">' + esc(u.nombre) + '</div><div class="tx">ha completado y aprobado el</div><div class="lv">' + esc(n.t) + '</div><div class="tx">de Inglés Aeronáutico QA</div><div class="dt">' + (f ? new Date(f).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '') + '</div><div class="note2">Diploma interno de la app, sin validez oficial.</div></div>' +
+    cab('Certificado', n.t);
+    app.innerHTML = '<div class="dip" style="--lc:' + n.color + '"><div class="seal">' + ICO('award') + '</div><div class="k">Certificado de progreso</div><div class="nm">' + esc(u.nombre) + '</div><div class="tx">ha completado y aprobado el</div><div class="lv">' + esc(n.t) + '</div><div class="tx">de Inglés Aeronáutico QA</div><div class="dt">' + (f ? new Date(f).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '') + '</div><div class="note2">Certificado interno de progreso en la app. No es una cualificación ni tiene validez oficial.</div></div>' +
       '<p class="small mut" style="text-align:center">Haz una captura de pantalla para guardarlo o compartirlo.</p>';
   };
 
   /* ======================= FRASES + BUSCADOR ======================= */
   function claveOrden(f) { return B.norm(S.orden === 'es' ? f.es : f.en).replace(/^(el|la|los|las|un|una|the|a|an|por favor|please)\s+/, ''); }
   function resaltar(txt, set) { return esc(txt).split(/(\s+)/).map(function (w) { var n = B.norm(w); return n && (set[n] || set[B.stem(n)]) ? '<mark>' + w + '</mark>' : w; }).join(''); }
+  var CSEG = { voc: 'Vocabulario', fra: 'Frases', sig: 'Siglas', alf: 'Alfabeto' };
+  function segC() { return '<div class="seg full csg">' + Object.keys(CSEG).map(function (k) { return '<button data-cs="' + k + '" class="' + ((S.cseg || 'voc') === k ? 'on' : '') + '">' + CSEG[k] + '</button>'; }).join('') + '</div>'; }
+  V.consulta = function () { ({ voc: V.vocabA, fra: V.frases, sig: V.siglas, alf: V.alfabeto })[S.cseg || 'voc'](); };
+  app.addEventListener('click', function (e) { var b = e.target.closest('[data-cs]'); if (b) { e.stopPropagation(); S.cseg = b.dataset.cs; S.q = ''; render(); scrollTo(0, 0); } }, true);
   V.frases = function () {
     cab('Frases', root.FRASES.length + ' frases de trabajo · A–Z');
-    app.innerHTML = '<div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--mut)"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>' +
+    app.innerHTML = segC() + '<div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--mut)"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>' +
       '<input id="q" type="text" placeholder="¿Cómo se dice…? (ES o EN)" autocomplete="off" autocapitalize="off" enterkeyhint="search" value="' + esc(S.q) + '"><button class="x" id="qx" ' + (S.q ? '' : 'hidden') + '>✕</button></div><div id="fbody"></div>';
     var inp = $('#q'), t;
     inp.addEventListener('input', function () { S.q = inp.value; $('#qx').hidden = !S.q; clearTimeout(t); t = setTimeout(cuerpoFrases, 120); });
@@ -260,7 +264,7 @@
         '<div class="h2">' + r.length + ' resultado' + (r.length > 1 ? 's' : '') + '</div><div class="card list">' + r.map(function (x) {
           var o = x.doc.ref;
           if (x.doc.tipo === 'defecto') return '<div class="it" data-def="' + o.id + '" style="cursor:pointer"><div class="mini">' + (root.ilustracion(o) || '') + '</div><div class="tx"><div class="kind">Defecto · ' + esc(catDef(o.cat).es) + '</div><div class="a">' + resaltar(o.en, set) + '</div><div class="b">' + resaltar(o.es, set) + '</div></div>' + spk(o.en) + '</div>';
-          return '<div class="it"><div class="tx"><div class="a">' + resaltar(o.en, set) + '</div><div class="b">' + resaltar(o.es, set) + '</div></div><button class="star' + (esFav(o.id) ? ' on' : '') + '" data-fav="' + o.id + '">★</button>' + spk(o.en) + '</div>';
+          return '<div class="it"><div class="tx"><div class="a">' + resaltar(o.en, set) + '</div><div class="b">' + resaltar(o.es, set) + '</div></div><button class="star' + (esFav(o.id) ? ' on' : '') + '" data-fav="' + o.id + '">' + ICO('star') + '</button>' + spk(o.en) + '</div>';
         }).join('') + '</div>';
       return;
     }
@@ -272,12 +276,12 @@
     var h = '<div class="hintrow">' + EJEMPLOS.slice(0, 3).map(function (e) { return '<button class="chip ghostc" data-ej="' + esc(e) + '">' + esc(e) + '</button>'; }).join('') + '</div>' +
       '<div class="chips"><button class="chip' + (S.cat === 'all' ? ' on' : '') + '" data-cat="all">Todas</button>' + Object.keys(cats).map(function (k) { return '<button class="chip' + (S.cat === k ? ' on' : '') + '" data-cat="' + k + '">' + esc(cats[k]) + '</button>'; }).join('') + '</div>' +
       '<div class="tools"><div class="seg"><button data-orden="es" class="' + (S.orden === 'es' ? 'on' : '') + '">ES</button><button data-orden="en" class="' + (S.orden === 'en' ? 'on' : '') + '">EN</button></div>' +
-      '<div class="row"><button class="chip' + (S.soloFavs ? ' on' : '') + '" id="favs">★ Favoritas</button><button class="chip" id="cards">🃏 Tarjetas</button></div></div>';
-    if (!lista.length) h += '<div class="empty">' + (S.soloFavs ? 'Aún no tienes favoritas. Toca la ★ de una frase para guardarla aquí.' : 'No hay frases.') + '</div>';
+      '<div class="row"><button class="chip' + (S.soloFavs ? ' on' : '') + '" id="favs">' + ICO('star') + ' Favoritas</button><button class="chip" id="cards">' + ICO('cards') + 'Tarjetas</button></div></div>';
+    if (!lista.length) h += '<div class="empty">' + (S.soloFavs ? 'Aún no tienes favoritas. Toca la ' + ICO('star') + ' de una frase para guardarla aquí.' : 'No hay frases.') + '</div>';
     orden.forEach(function (l) {
       h += '<div class="letter" id="L-' + l + '">' + l + '</div><div class="card list">' + grupos[l].map(function (f) {
         var a = S.orden === 'es' ? f.es : f.en, b = S.orden === 'es' ? f.en : f.es;
-        return '<div class="it"><div class="tx"><div class="a">' + esc(a) + '</div><div class="b">' + esc(b) + '</div>' + (S.cat === 'all' ? '<span class="tag">' + esc(cats[f.cat]) + '</span>' : '') + '</div><button class="star' + (esFav(f.id) ? ' on' : '') + '" data-fav="' + f.id + '">★</button>' + spk(f.en) + '</div>';
+        return '<div class="it"><div class="tx"><div class="a">' + esc(a) + '</div><div class="b">' + esc(b) + '</div>' + (S.cat === 'all' ? '<span class="tag">' + esc(cats[f.cat]) + '</span>' : '') + '</div><button class="star' + (esFav(f.id) ? ' on' : '') + '" data-fav="' + f.id + '">' + ICO('star') + '</button>' + spk(f.en) + '</div>';
       }).join('') + '</div>';
     });
     box.innerHTML = h;
@@ -290,6 +294,101 @@
     }
   }
 
+  /* ======================= VOCABULARIO A–Z ======================= */
+  var VOC = null;
+  function vocab() {
+    if (VOC) return VOC; VOC = []; var vistos = {};
+    function add(en, es, grp, extra) { var k = en.toLowerCase(); if (vistos[k]) return; vistos[k] = 1; var o = { en: en, es: es, grp: grp }; for (var x in extra || {}) o[x] = extra[x]; VOC.push(o); }
+    root.UNIDADES.forEach(function (u) { u.vocab.forEach(function (v) { add(v[0], v[1], 'cur', { u: u.t }); }); });
+    Object.keys(root.AVION.partes).forEach(function (k) { var p = root.AVION.partes[k], f = ((root.GALERIA || {}).par || []).filter(function (g) { return g.parte === k; })[0]; add(p[0], p[1], 'avi', { foto: f && f.src }); });
+    root.DEFECTOS.forEach(function (d) { var f = fotoReal(d); add(d.en, d.es, 'def', { def: d.id, foto: f && f.src }); });
+    ((root.GALERIA || {}).her || []).forEach(function (g) { add(g.en, g.es, 'her', { foto: g.src }); });
+    return VOC;
+  }
+  var GRP = { all: 'Todo', cur: 'Curso', avi: 'Avión', def: 'Defectos', her: 'Herramientas' };
+  V.vocabA = function () {
+    var lista = vocab(), g = S.vg || 'all';
+    cab('Vocabulario', lista.length + ' términos técnicos · A–Z');
+    app.innerHTML = segC() + '<div class="search">' + ICO('search') + '<input id="vq" type="text" placeholder="Busca un término (ES o EN)" autocomplete="off" autocapitalize="off" value="' + esc(S.q || '') + '"></div>' +
+      '<div class="chips" style="margin-top:10px">' + Object.keys(GRP).map(function (k) { return '<button class="chip' + (g === k ? ' on' : '') + '" data-vg="' + k + '">' + GRP[k] + '</button>'; }).join('') + '</div>' +
+      '<div class="tools"><div class="seg"><button data-vo="en" class="' + (S.vorden !== 'es' ? 'on' : '') + '">EN</button><button data-vo="es" class="' + (S.vorden === 'es' ? 'on' : '') + '">ES</button></div><span class="small mut" id="vn"></span></div><div id="vbody" class="cap"></div>';
+    function pinta() {
+      var q = B.norm(S.q || ''), az0 = $('.az'); if (az0) az0.remove();
+      var L = lista.filter(function (v) { return (g === 'all' || v.grp === g) && (!q || B.norm(v.en + ' ' + v.es).indexOf(q) > -1); });
+      var key = function (v) { return B.norm(S.vorden === 'es' ? v.es : v.en); };
+      L.sort(function (a, b) { return key(a).localeCompare(key(b), 'es'); });
+      var grupos = {}, orden = [];
+      L.forEach(function (v) { var l = (key(v)[0] || '#').toUpperCase(); if (!grupos[l]) { grupos[l] = []; orden.push(l); } grupos[l].push(v); });
+      $('#vn').textContent = L.length + (L.length === 1 ? ' término' : ' términos');
+      $('#vbody').innerHTML = L.length ? orden.map(function (l) {
+        return '<div class="letter" id="L-' + l + '">' + l + '</div><div class="card list">' + grupos[l].map(function (v) {
+          var a = S.vorden === 'es' ? v.es : v.en, b = S.vorden === 'es' ? v.en : v.es;
+          return '<div class="it"' + (v.def ? ' data-def="' + v.def + '" style="cursor:pointer"' : (v.foto ? ' data-vf="' + esc(v.foto) + '" data-vt="' + esc(v.en + ' · ' + v.es) + '" style="cursor:pointer"' : '')) + '>' + (v.foto ? '<div class="vth"><img src="' + v.foto + '" loading="lazy" alt=""></div>' : '') + '<div class="tx"><div class="a">' + esc(a) + '</div><div class="b">' + esc(b) + '</div><span class="tag">' + GRP[v.grp] + (v.u ? ' · ' + esc(v.u) : '') + '</span></div>' + spk(v.en) + '</div>';
+        }).join('') + '</div>';
+      }).join('') : '<div class="empty">Sin resultados.</div>';
+      if (!q && orden.length > 4) {
+        var bar = document.createElement('div'); bar.className = 'az';
+        bar.innerHTML = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(function (l) { return '<span class="' + (grupos[l] ? '' : 'off') + '">' + l + '</span>'; }).join('');
+        document.body.appendChild(bar);
+        var salto = function (e) { var tt = e.touches ? e.touches[0] : e, el = document.elementFromPoint(tt.clientX, tt.clientY); if (!el || el.parentNode !== bar) return; var dst = $('#L-' + el.textContent); if (dst) { e.preventDefault(); scrollTo(0, dst.getBoundingClientRect().top + scrollY - $('.top').offsetHeight - 4); } };
+        bar.addEventListener('touchstart', salto, { passive: false }); bar.addEventListener('touchmove', salto, { passive: false }); bar.addEventListener('click', salto);
+      }
+    }
+    pinta();
+    var inp = $('#vq'), t; inp.oninput = function () { S.q = inp.value; clearTimeout(t); t = setTimeout(pinta, 150); };
+    app.onclick = function (e) {
+      var c = e.target.closest('[data-vg]'); if (c) { S.vg = c.dataset.vg; return render(); }
+      var o = e.target.closest('[data-vo]'); if (o) { S.vorden = o.dataset.vo; return render(); }
+      var d = e.target.closest('[data-def]'); if (d) return go('defecto', d.dataset.def, true);
+      var f = e.target.closest('[data-vf]'); if (f) return visor({ src: f.dataset.vf, pie: '', autor: 'ver Galería técnica', lic: 'ver ficha', fuente: '#' }, f.dataset.vt);
+    };
+  };
+
+  /* ======================= SIGLAS ======================= */
+  V.siglas = function () {
+    cab('Siglas', root.SIGLAS.length + ' siglas habituales');
+    app.innerHTML = segC() + '<div class="search">' + ICO('search') + '<input id="sq" type="text" placeholder="Busca una sigla: NCR, FOD, AMM…" autocomplete="off" autocapitalize="characters" value="' + esc(S.q || '') + '"></div><div class="card list" id="sbody" style="margin-top:12px"></div>';
+    function pinta() {
+      var q = B.norm(S.q || ''), L = root.SIGLAS.filter(function (x) { return !q || B.norm(x.join(' ')).indexOf(q) > -1; }).sort(function (a, b) { return a[0].localeCompare(b[0]); });
+      $('#sbody').innerHTML = L.length ? L.map(function (x) { return '<div class="it"><div class="sig">' + esc(x[0]) + '</div><div class="tx"><div class="a">' + esc(x[1]) + '</div><div class="b">' + esc(x[2]) + '</div></div>' + spk(x[1]) + '</div>'; }).join('') : '<div class="empty">Sin resultados.</div>';
+    }
+    pinta();
+    var inp = $('#sq'), t; inp.oninput = function () { S.q = inp.value; clearTimeout(t); t = setTimeout(pinta, 150); };
+  };
+
+  /* ======================= CONVERSOR ======================= */
+  var MAG = {
+    lon: { t: 'Longitud', u: { mm: 1, cm: 10, m: 1000, 'in': 25.4, ft: 304.8 } },
+    par: { t: 'Par de apriete', u: { 'N·m': 1, 'lbf·in': 0.112985, 'lbf·ft': 1.355818, 'kgf·m': 9.80665 } },
+    pre: { t: 'Presión', u: { bar: 1, psi: 0.0689476, kPa: 0.01, 'kgf/cm²': 0.980665 } },
+    mas: { t: 'Masa', u: { kg: 1, g: 0.001, lb: 0.453592, oz: 0.0283495 } },
+    tem: { t: 'Temperatura', u: { '°C': 0, '°F': 0, K: 0 } }
+  };
+  function fraccion(inch) { var d = 64, n = Math.round(inch * d); if (!n) return ''; var w = Math.floor(n / d), r = n % d; while (r && r % 2 === 0) { r /= 2; d /= 2; } return (w ? w + (r ? ' ' : '') : '') + (r ? r + '/' + d : '') + '"'; }
+  V.conversor = function () {
+    cab('Conversor de unidades', 'Para medidas, pares y presiones');
+    var C = S.cv || (S.cv = { m: 'lon', u: 'in', v: '0.25' }), M = MAG[C.m];
+    if (!(C.u in M.u)) C.u = Object.keys(M.u)[0];
+    app.innerHTML = '<div class="chips">' + Object.keys(MAG).map(function (k) { return '<button class="chip' + (k === C.m ? ' on' : '') + '" data-mg="' + k + '">' + MAG[k].t + '</button>'; }).join('') + '</div>' +
+      '<div class="card form"><div class="g2"><label>Valor<input id="cvv" inputmode="decimal" value="' + esc(C.v) + '"></label><label>Unidad<select id="cvu">' + Object.keys(M.u).map(function (u) { return '<option' + (u === C.u ? ' selected' : '') + '>' + u + '</option>'; }).join('') + '</select></label></div></div>' +
+      '<div class="card list" id="cvo" style="margin-top:12px"></div><p class="small mut" style="margin:10px 4px">Valores de referencia. Para trabajos reales usa siempre el valor y la unidad del plano o del manual.</p>';
+    function calc() {
+      C.v = $('#cvv').value; C.u = $('#cvu').value; var v = parseFloat(String(C.v).replace(',', '.')), out = '';
+      if (isNaN(v)) { $('#cvo').innerHTML = '<div class="empty">Escribe un valor</div>'; return; }
+      Object.keys(M.u).forEach(function (u) {
+        if (u === C.u) return; var r;
+        if (C.m === 'tem') { var c = C.u === '°C' ? v : C.u === '°F' ? (v - 32) * 5 / 9 : v - 273.15; r = u === '°C' ? c : u === '°F' ? c * 9 / 5 + 32 : c + 273.15; }
+        else r = v * M.u[C.u] / M.u[u];
+        var txt = (Math.abs(r) >= 100 ? r.toFixed(1) : Math.abs(r) >= 1 ? r.toFixed(3) : r.toPrecision(3)).replace(/\.?0+$/, '');
+        out += '<div class="it"><div class="tx"><div class="a cvn">' + txt + ' ' + u + '</div>' + (u === 'in' ? '<div class="b">≈ ' + fraccion(r) + ' (fracción de 1/64)</div>' : '') + '</div></div>';
+      });
+      $('#cvo').innerHTML = out;
+    }
+    calc();
+    app.oninput = app.onchange = function (e) { if (e.target.id === 'cvv' || e.target.id === 'cvu') calc(); };
+    app.onclick = function (e) { var b = e.target.closest('[data-mg]'); if (b) { C.m = b.dataset.mg; C.u = Object.keys(MAG[C.m].u)[0]; render(); } };
+  };
+
   /* ======================= DEFECTOLOGÍA ======================= */
   V.defectos = function () {
     cab('Defectología', root.DEFECTOS.length + ' defectos con imagen');
@@ -298,8 +397,8 @@
       app.innerHTML = '<div class="grid">' + root.CATS_DEF.map(function (k) {
         var ds = root.DEFECTOS.filter(function (d) { return d.cat === k.id; });
         var tiene = function (d, f) { return fotos(d).some(f); }, dp = ds.filter(function (d) { return tiene(d, function (x) { return !x.ref && !x.elem && !x.noaero; }); })[0] || ds.filter(function (d) { return tiene(d, function (x) { return !x.ref && !x.noaero; }); })[0] || ds.filter(function (d) { return tiene(d, function (x) { return !x.ref; }); })[0] || ds[0];
-        return '<button class="card tile2" data-c="' + k.id + '">' + thumbDef(dp, 'timg') + '<div class="tb"><div class="t">' + k.ico + ' ' + esc(k.es) + '</div><div class="e">' + esc(k.en) + ' · ' + ds.length + '</div></div></button>';
-      }).join('') + '</div><button class="btn ghost" id="qd" style="margin-top:14px">🎯 Reto: ¿qué defecto es?</button>';
+        return '<button class="card tile2" data-c="' + k.id + '">' + thumbDef(dp, 'timg') + '<div class="tb"><div class="t">' + ICO(k.ico) + ' ' + esc(k.es) + '</div><div class="e">' + esc(k.en) + ' · ' + ds.length + '</div></div></button>';
+      }).join('') + '</div><button class="btn ghost" id="qd" style="margin-top:14px">' + ICO('target') + 'Reto: ¿qué defecto es?</button>';
       app.onclick = function (e) {
         var b = e.target.closest('[data-c]'); if (b) return go('defectos', b.dataset.c, true);
         if (e.target.closest('#qd')) iniciarLeccion(null, { titulo: 'Reto de defectología', cola: shuffle(root.DEFECTOS.filter(function (d) { return fotoReal(d); }).concat(shuffle(root.DEFECTOS.filter(function (d) { return !fotoReal(d); })).slice(0, 3))).slice(0, 10).map(function (d) { return { tipo: 'imagen', item: { id: d.id, en: d.en, es: d.es, tipo: 'term', img: d.id } }; }) });
@@ -310,7 +409,7 @@
     cab(k.es, k.en);
     app.innerHTML = '<div class="card">' + lista.map(function (d) {
       var n = fotos(d).length;
-      return '<button class="def" data-d="' + d.id + '">' + thumbDef(d, 'mini big') + '<div class="tx" style="flex:1"><div style="font-weight:700">' + esc(d.en) + '</div><div class="mut">' + esc(d.es) + '</div>' + (n ? '<span class="tag">📷 ' + n + ' foto' + (n > 1 ? 's' : '') + '</span>' : '') + '</div><span class="mut">›</span></button>';
+      return '<button class="def" data-d="' + d.id + '">' + thumbDef(d, 'mini big') + '<div class="tx" style="flex:1"><div style="font-weight:700">' + esc(d.en) + '</div><div class="mut">' + esc(d.es) + '</div>' + (n ? '<span class="tag">' + ICO('camera') + '' + n + ' foto' + (n > 1 ? 's' : '') + '</span>' : '') + '</div><span class="mut">›</span></button>';
     }).join('') + '</div>';
     app.onclick = function (e) { var b = e.target.closest('[data-d]'); if (b) { S.dmodo = null; go('defecto', b.dataset.d, true); } };
   };
@@ -325,12 +424,13 @@
           '<div>' + esc(f.pie) + '</div><div class="credit">' + credito(f) + '</div></figcaption></figure>';
       }).join('') + '</div>' + (fs.length > 1 ? '<div class="dots" id="gdots">' + fs.map(function (_, i) { return '<i class="' + (i ? '' : 'on') + '"></i>'; }).join('') + '</div>' : '');
     } else media = '<div class="illus">' + root.ilustracion(d) + '</div><div class="credit">Ilustración esquemática propia. El defecto está marcado en rojo.</div>';
-    app.innerHTML = (fs.length ? '<div class="seg full"><button data-m="foto" class="' + (modo === 'foto' ? 'on' : '') + '">📷 Fotos (' + fs.length + ')</button><button data-m="ilus" class="' + (modo === 'ilus' ? 'on' : '') + '">✏️ Esquema</button></div>' : '') + media +
+    app.innerHTML = (fs.length ? '<div class="seg full"><button data-m="foto" class="' + (modo === 'foto' ? 'on' : '') + '">' + ICO('camera') + 'Fotos (' + fs.length + ')</button><button data-m="ilus" class="' + (modo === 'ilus' ? 'on' : '') + '">' + ICO('pen') + 'Esquema</button></div>' : '') + media +
       '<div class="names"><div class="card name"><div><div class="l">English</div><div class="v">' + esc(d.en) + '</div></div>' + spk(d.en) + '</div><div class="card name"><div><div class="l">Español</div><div class="v">' + esc(d.es) + '</div></div></div></div>' +
       '<div class="card block"><div class="l2">Qué es</div><div>' + esc(d.desc) + '</div></div>' +
       '<div class="card block"><div class="l2">Cómo redactarlo</div><div class="row" style="margin-top:4px"><div style="flex:1;font-weight:600">' + esc(d.ej) + '</div>' + spk(d.ej) + '</div></div>' +
       '<p class="small mut" style="margin:10px 4px 0">Material formativo: la aceptación o el rechazo siempre se decide contra el plano, la norma o el manual aplicable.</p>' +
-      '<button class="btn ghost" id="red" style="margin-top:12px">✍️ Redactar este hallazgo</button>';
+      '<a class="btn" style="margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(d.en.replace(/\s*\(.*?\)/g, '').split(' / ')[0] + ' aircraft inspection') + '">' + ICO('external') + 'Ver fotos reales en internet</a>' +
+      '<button class="btn ghost" id="red" style="margin-top:10px">' + ICO('pen') + 'Redactar este hallazgo</button>';
     var g = $('#gal');
     if (g) g.addEventListener('scroll', function () { var i = Math.round(g.scrollLeft / g.clientWidth); $$('#gdots i').forEach(function (x, k) { x.classList.toggle('on', k === i); }); }, { passive: true });
     app.onclick = function (e) {
@@ -342,16 +442,18 @@
 
   /* ======================= HERRAMIENTAS ======================= */
   var HERR = [
-    { id: 'avion', ico: '✈️', t: 'Avión interactivo', d: 'Toca cada zona y aprende su nombre' },
-    { id: 'redactor', ico: '✍️', t: 'Redactor de hallazgos', d: 'Escribe el hallazgo en inglés en segundos' },
-    { id: 'alfabeto', ico: '🔤', t: 'Alfabeto y números', d: 'Deletreo OTAN, part numbers y medidas' },
-    { id: 'tarjetas', ico: '🃏', t: 'Tarjetas de repaso', d: 'Repasa frases y vocabulario' },
-    { id: 'galeria', ico: '📷', t: 'Galería técnica', d: 'Herramientas, partes del avión y procesos' }
+    { id: 'avion', ico: 'plane', t: 'Avión interactivo', d: 'Plano técnico: toca cada zona y aprende su nombre' },
+    { id: 'redactor', ico: 'pen', t: 'Redactor de hallazgos', d: 'Escribe el hallazgo en inglés en segundos' },
+    { id: 'conversor', ico: 'swap', t: 'Conversor de unidades', d: 'Pulgadas, par de apriete, presión y temperatura' },
+    { id: 'alfa', ico: 'abc', t: 'Alfabeto y números', d: 'Deletreo OTAN, part numbers y medidas' },
+    { id: 'galeria', ico: 'camera', t: 'Galería técnica', d: 'Herramientas, partes del avión y procesos' },
+    { id: 'tarjetas', ico: 'cards', t: 'Tarjetas de repaso', d: 'Repasa frases y vocabulario' }
   ];
+  function abrirTool(id) { if (id === 'tarjetas') S.tj = null; if (id === 'alfa') { S.cseg = 'alf'; return go('consulta'); } go(id, null, true); }
   V.herramientas = function () {
     cab('Herramientas', 'Para usar en el día a día');
-    app.innerHTML = HERR.map(function (t) { return '<button class="card htool" data-tool="' + t.id + '"><span class="hi">' + t.ico + '</span><div style="flex:1;text-align:left"><div class="t">' + esc(t.t) + '</div><div class="mut small">' + esc(t.d) + '</div></div><span class="mut">›</span></button>'; }).join('');
-    app.onclick = function (e) { var t = e.target.closest('[data-tool]'); if (t) { if (t.dataset.tool === 'tarjetas') S.tj = null; go(t.dataset.tool, null, true); } };
+    app.innerHTML = HERR.map(function (t) { return '<button class="card htool" data-tool="' + t.id + '"><span class="hi">' + ICO(t.ico) + '</span><div style="flex:1;text-align:left"><div class="t">' + esc(t.t) + '</div><div class="mut small">' + esc(t.d) + '</div></div><span class="mut">›</span></button>'; }).join('');
+    app.onclick = function (e) { var t = e.target.closest('[data-tool]'); if (t) abrirTool(t.dataset.tool); };
   };
 
   /* ----- Galería ----- */
@@ -360,7 +462,7 @@
     cab('Galería técnica', 'Fotos reales con su nombre en inglés');
     app.innerHTML = '<div class="seg full">' + Object.keys(nombres).map(function (k) { return '<button data-gs="' + k + '" class="' + (k === sec ? 'on' : '') + '">' + nombres[k] + '</button>'; }).join('') + '</div>' +
       '<div class="ggrid">' + (G[sec] || []).map(function (f, i) { return '<div class="card gcard"><button class="gph" data-g="' + i + '"><img src="' + f.src + '" loading="lazy" alt=""></button><div class="gtx"><div><div class="t">' + esc(f.en) + '</div><div class="mut small">' + esc(f.es) + '</div></div>' + spk(f.en) + '</div></div>'; }).join('') + '</div>' +
-      '<button class="btn acc" id="gq" style="margin-top:14px">🎯 Reto: ¿cómo se llama en inglés?</button>';
+      '<button class="btn acc" id="gq" style="margin-top:14px">' + ICO('target') + 'Reto: ¿cómo se llama en inglés?</button>';
     app.onclick = function (e) {
       var b = e.target.closest('[data-gs]'); if (b) { S.gs = b.dataset.gs; return render(); }
       var g = e.target.closest('[data-g]'); if (g) { var f = G[sec][+g.dataset.g]; return visor(f, f.en + ' · ' + f.es); }
@@ -376,14 +478,14 @@
       '<div class="card plane" id="plane">' + A.vistas[vista].svg + '</div>' +
       (reto ? '' : '<div class="row" style="justify-content:space-between;margin:8px 2px 0"><span class="small mut">Toca una zona del plano</span><button class="chip' + (S.etq ? ' on' : '') + '" id="etq">Nombres en inglés</button></div>') +
       '<div id="pinfo"></div>' +
-      '<button class="btn ' + (reto ? 'ghost' : 'acc') + '" id="rt" style="margin-top:10px">' + (reto ? 'Salir del reto' : '🎯 Modo reto: «Toca el…»') + '</button>';
+      '<button class="btn ' + (reto ? 'ghost' : 'acc') + '" id="rt" style="margin-top:10px">' + (reto ? 'Salir del reto' : '' + ICO('target') + 'Modo reto: «Toca el…»') + '</button>';
     var partes = []; $$('#plane [data-p]').forEach(function (el) { if (partes.indexOf(el.dataset.p) < 0) partes.push(el.dataset.p); });
     if (S.etq && !reto) { var sv = $('#plane svg'), hechos = {}; $$('#plane [data-p]').forEach(function (el) { var id = el.dataset.p; if (hechos[id]) return; hechos[id] = 1; try { var bb = el.getBBox(); var t = document.createElementNS('http://www.w3.org/2000/svg', 'text'); t.setAttribute('x', bb.x + bb.width / 2); t.setAttribute('y', bb.y + bb.height / 2 + 2.5); t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', 'tag-l'); t.textContent = A.partes[id][0].split(' (')[0].split(' / ')[0]; sv.appendChild(t); } catch (er) {} }); }
     function info(id) {
       var p = A.partes[id];
       $$('#plane [data-p]').forEach(function (el) { el.classList.toggle('hl', el.dataset.p === id); });
       var fp = ((root.GALERIA || {}).par || []).filter(function (f) { return f.parte === id; })[0];
-      $('#pinfo').innerHTML = '<div class="card name"><div><div class="l">English</div><div class="v">' + esc(p[0]) + '</div><div class="mut">' + esc(p[1]) + '</div></div>' + spk(p[0]) + '</div>' + (fp ? '<button class="card pphoto" id="pph"><img src="' + fp.src + '" alt=""><span>📷 Foto real</span></button>' : '') + '<div class="card block small">' + esc(p[2]) + '</div>';
+      $('#pinfo').innerHTML = '<div class="card name"><div><div class="l">English</div><div class="v">' + esc(p[0]) + '</div><div class="mut">' + esc(p[1]) + '</div></div>' + spk(p[0]) + '</div>' + (fp ? '<button class="card pphoto" id="pph"><img src="' + fp.src + '" alt=""><span>' + ICO('camera') + 'Foto real</span></button>' : '') + '<div class="card block small">' + esc(p[2]) + '</div>';
       if (fp) $('#pph').onclick = function () { visor(fp, p[0] + ' · ' + p[1]); };
       hablar(p[0]);
     }
@@ -402,7 +504,7 @@
       var ok = id === reto.obj; reto.n++; if (ok) reto.ok++;
       $$('#plane [data-p]').forEach(function (x) { if (x.dataset.p === reto.obj) x.classList.add('hl'); else if (x.dataset.p === id) x.classList.add('bad'); });
       toast(ok ? '¡Correcto!' : 'Era: ' + A.partes[reto.obj][1]);
-      if (reto.n >= 10) { var r = reto; S.reto = null; setTimeout(function () { sumarXP(r.ok); $('#pinfo').innerHTML = '<div class="card block" style="text-align:center"><div style="font-size:40px">' + (r.ok >= 8 ? '🏆' : '✈️') + '</div><b>' + r.ok + ' de 10</b><div class="mut small">+' + r.ok + ' XP</div></div>'; $('#rt').textContent = '🎯 Repetir reto'; $('#rt').className = 'btn acc'; }, 900); }
+      if (reto.n >= 10) { var r = reto; S.reto = null; setTimeout(function () { sumarXP(r.ok); $('#pinfo').innerHTML = '<div class="card block" style="text-align:center"><div style="font-size:40px">' + (r.ok >= 8 ? '' + ICO('trophy') + '' : '✈️') + '</div><b>' + r.ok + ' de 10</b><div class="mut small">+' + r.ok + ' XP</div></div>'; $('#rt').textContent = '' + ICO('target') + 'Repetir reto'; $('#rt').className = 'btn acc'; }, 900); }
       else setTimeout(function () { ocupado = false; nuevaPregunta(); }, 900);
     };
     app.onclick = function (e) {
@@ -462,15 +564,15 @@
   V.alfabeto = function () {
     cab('Alfabeto y números', 'Deletreo OTAN y lectura de medidas');
     var m = S.am || 'tabla';
-    var h = '<div class="seg full"><button data-am="tabla" class="' + (m === 'tabla' ? 'on' : '') + '">Alfabeto</button><button data-am="dictado" class="' + (m === 'dictado' ? 'on' : '') + '">Dictado</button><button data-am="numeros" class="' + (m === 'numeros' ? 'on' : '') + '">Medidas</button></div>';
+    var h = segC() + '<div class="seg full sub"><button data-am="tabla" class="' + (m === 'tabla' ? 'on' : '') + '">Alfabeto</button><button data-am="dictado" class="' + (m === 'dictado' ? 'on' : '') + '">Dictado</button><button data-am="numeros" class="' + (m === 'numeros' ? 'on' : '') + '">Medidas</button></div>';
     if (m === 'tabla') {
       h += '<div class="otan">' + OTAN.map(function (w, i) { return '<button class="card ol" data-say="' + w + '"><b>' + String.fromCharCode(65 + i) + '</b><span>' + w + '</span></button>'; }).join('') + '</div>' +
         '<div class="h2">Números</div><div class="otan">' + NUM.map(function (w, i) { return '<button class="card ol" data-say="' + (i === 9 ? 'niner' : w) + '"><b>' + i + '</b><span>' + (i === 9 ? 'nine / niner' : w) + '</span></button>'; }).join('') + '</div>' +
-        '<div class="card block small" style="margin-top:12px">💡 Toca una letra para oírla. En referencias se suele decir <b>zero</b> (no «oh») y en radio <b>niner</b> para el 9.</div>';
+        '<div class="card block small" style="margin-top:12px">' + ICO('info') + 'Toca una letra para oírla. En referencias se suele decir <b>zero</b> (no «oh») y en radio <b>niner</b> para el 9.</div>';
       app.innerHTML = h;
     } else if (m === 'dictado') {
       var D = S.dict || (S.dict = { ref: refAleatoria(), n: 0, ok: 0 });
-      h += '<div class="card block"><div class="kicker">Escucha la referencia y escríbela</div><div class="row" style="margin:12px 0"><button class="bigspk sm" id="pl">' + ICO_SPK + '</button><button class="chip" id="plS">🐢 Lento</button><span style="flex:1"></span><span class="mut small">' + D.ok + '/' + D.n + ' aciertos</span></div>' +
+      h += '<div class="card block"><div class="kicker">Escucha la referencia y escríbela</div><div class="row" style="margin:12px 0"><button class="bigspk sm" id="pl">' + ICO_SPK + '</button><button class="chip" id="plS">' + ICO('slow') + 'Lento</button><span style="flex:1"></span><span class="mut small">' + D.ok + '/' + D.n + ' aciertos</span></div>' +
         '<input class="inp" id="dr" placeholder="Ej.: D52A-1180" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"><button class="btn" id="dc" style="margin-top:10px">Comprobar</button><div id="dres"></div></div>' +
         '<div class="card block small mut">Se dicta como en la línea: letras en alfabeto OTAN, cifras una a una y «dash» para el guion.</div>';
       app.innerHTML = h;
@@ -486,7 +588,7 @@
       var vals = Object.keys(LECT), NQ = S.nq || (S.nq = { v: pick(vals) });
       var correcta = LECT[NQ.v], ops = shuffle([correcta].concat(shuffle(vals.filter(function (x) { return x !== NQ.v; })).slice(0, 3).map(function (k) { return LECT[k]; })));
       h += '<div class="card block"><div class="kicker">¿Cómo se lee?</div><div class="bignum">' + esc(NQ.v) + '</div><div class="opts">' + ops.map(function (o, i) { return '<button class="opt" data-o="' + i + '">' + esc(o) + '</button>'; }).join('') + '</div><div id="nres"></div></div>' +
-        '<div class="card block small">💡 En inglés el decimal es un <b>punto</b> (<i>point</i>) y la coma separa los miles.</div>';
+        '<div class="card block small">' + ICO('info') + 'En inglés el decimal es un <b>punto</b> (<i>point</i>) y la coma separa los miles.</div>';
       app.innerHTML = h;
       $('.opts').onclick = function (e) {
         var b = e.target.closest('.opt'); if (!b || b.disabled) return; var ok = ops[+b.dataset.o] === correcta;
@@ -503,7 +605,7 @@
     cab('Tarjetas de repaso', 'Toca la tarjeta para girarla');
     var T = S.tj;
     if (!T) {
-      var fuentes = [['favs', '★ Mis frases favoritas']].concat(Object.keys(root.CATS_FRASES).map(function (k) { return ['f:' + k, 'Frases · ' + root.CATS_FRASES[k]]; })).concat(root.UNIDADES.map(function (u) { return ['u:' + u.id, 'Vocabulario · ' + u.t]; }));
+      var fuentes = [['favs', '' + ICO('star') + ' Mis frases favoritas']].concat(Object.keys(root.CATS_FRASES).map(function (k) { return ['f:' + k, 'Frases · ' + root.CATS_FRASES[k]]; })).concat(root.UNIDADES.map(function (u) { return ['u:' + u.id, 'Vocabulario · ' + u.t]; }));
       app.innerHTML = '<div class="h2" style="margin-top:4px">¿Qué quieres repasar?</div><div class="card list">' + fuentes.map(function (f) { return '<button class="it" data-src="' + f[0] + '" style="width:100%;text-align:left"><div class="tx"><div class="a">' + esc(f[1]) + '</div></div><span class="mut">›</span></button>'; }).join('') + '</div>';
       app.onclick = function (e) {
         var b = e.target.closest('[data-src]'); if (!b) return; var s = b.dataset.src, items;
@@ -516,9 +618,9 @@
       return;
     }
     var it = T.items[T.i];
-    if (!it) { app.innerHTML = '<div class="result"><div class="big">🃏</div><h2>¡Repaso terminado!</h2><p class="mut">Te sabías ' + T.sabe + ' a la primera</p><button class="btn acc" id="again">Repasar otra vez</button><button class="btn ghost" id="other" style="margin-top:10px">Elegir otras</button></div>'; app.onclick = function (e) { if (e.target.closest('#again')) { S.tj = { items: shuffle(T.items), i: 0, sabe: 0 }; render(); } if (e.target.closest('#other')) { S.tj = null; render(); } }; return; }
+    if (!it) { app.innerHTML = '<div class="result"><div class="big">' + ICO('cards') + '</div><h2>¡Repaso terminado!</h2><p class="mut">Te sabías ' + T.sabe + ' a la primera</p><button class="btn acc" id="again">Repasar otra vez</button><button class="btn ghost" id="other" style="margin-top:10px">Elegir otras</button></div>'; app.onclick = function (e) { if (e.target.closest('#again')) { S.tj = { items: shuffle(T.items), i: 0, sabe: 0 }; render(); } if (e.target.closest('#other')) { S.tj = null; render(); } }; return; }
     app.innerHTML = '<div class="small mut" style="text-align:center;margin-bottom:8px">' + (T.i + 1) + ' / ' + T.items.length + '</div><div class="flip' + (T.dorso ? ' on' : '') + '" id="fc"><div class="face front"><div class="kicker">Español</div><div class="ft">' + esc(it.es) + '</div><div class="mut small">Toca para ver en inglés</div></div><div class="face backf"><div class="kicker">English</div><div class="ft">' + esc(it.en) + '</div>' + spk(it.en) + '</div></div>' +
-      '<div class="row2" style="margin-top:16px"><button class="btn ghost" id="no">🔁 Otra vez</button><button class="btn ok" id="si">✓ La sé</button></div>';
+      '<div class="row2" style="margin-top:16px"><button class="btn ghost" id="no">' + ICO('repeat') + 'Otra vez</button><button class="btn ok" id="si">✓ La sé</button></div>';
     app.onclick = function (e) {
       if (e.target.closest('#fc') && !e.target.closest('[data-say]')) { T.dorso = !T.dorso; $('#fc').classList.toggle('on', T.dorso); if (T.dorso) hablar(it.en); }
       if (e.target.closest('#si')) { T.sabe++; T.i++; T.dorso = false; render(); }
@@ -579,7 +681,7 @@
     if (e.tipo === 'es2en' || e.tipo === 'en2es' || e.tipo === 'escucha' || e.tipo === 'imagen') {
       var cq = e.tipo === 'es2en' ? 'es' : 'en', ca = e.tipo === 'en2es' ? 'es' : 'en';
       var ops = shuffle([it[ca]].concat(e.pool ? shuffle(e.pool.filter(function (x) { return x[ca] !== it[ca]; })).slice(0, 3).map(function (x) { return x[ca]; }) : distractores(it, ca, 3)));
-      var cab2 = e.tipo === 'escucha' ? '<div class="q">Escucha y elige lo que has oído</div><button class="bigspk" id="play">' + ICO_SPK + '</button><div style="text-align:center;margin:-12px 0 16px"><button class="chip" id="slow">🐢 Más despacio</button></div>'
+      var cab2 = e.tipo === 'escucha' ? '<div class="q">Escucha y elige lo que has oído</div><button class="bigspk" id="play">' + ICO_SPK + '</button><div style="text-align:center;margin:-12px 0 16px"><button class="chip" id="slow">' + ICO('slow') + 'Más despacio</button></div>'
         : e.tipo === 'imagen' ? '<div class="q">' + (it.foto ? '¿Cómo se llama en inglés?' : '¿Qué defecto es?') + '</div><div class="qimg">' + imgItem(it) + '</div>'
           : '<div class="q">' + (e.tipo === 'es2en' ? 'Elige la traducción en inglés' : '¿Qué significa?') + '</div><div class="prompt">' + (cq === 'en' ? spk(it.en) : '') + '<div class="p">' + esc(it[cq]) + '</div></div>';
       marco(cab2 + opciones(ops));
@@ -590,7 +692,7 @@
       return;
     }
     if (e.tipo === 'escribe') {
-      marco('<div class="q">Escucha y escríbelo en inglés</div><button class="bigspk" id="play">' + ICO_SPK + '</button><div style="text-align:center;margin:-12px 0 16px"><button class="chip" id="slow">🐢 Más despacio</button></div><div class="mut small" style="text-align:center;margin-bottom:8px">Pista: ' + esc(it.es) + '</div><input class="inp" id="w" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Escribe aquí">');
+      marco('<div class="q">Escucha y escríbelo en inglés</div><button class="bigspk" id="play">' + ICO_SPK + '</button><div style="text-align:center;margin:-12px 0 16px"><button class="chip" id="slow">' + ICO('slow') + 'Más despacio</button></div><div class="mut small" style="text-align:center;margin-bottom:8px">Pista: ' + esc(it.es) + '</div><input class="inp" id="w" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Escribe aquí">');
       setTimeout(function () { hablar(it.en); }, 250);
       $('#play').onclick = function () { hablar(it.en); }; $('#slow').onclick = function () { hablar(it.en, true); };
       $('#w').oninput = function () { $('#chk').disabled = !this.value.trim(); };
@@ -644,11 +746,11 @@
       var nota = Math.round(L.aciertos / L.total * 100), ap = nota >= 80;
       res = o.fin && o.fin(nota);
       if (!ap) sumarXP(5);
-      h = '<div class="big">' + (ap ? '🎉' : '📚') + '</div><h2>' + (ap ? '¡Examen aprobado!' : 'Casi… inténtalo otra vez') + '</h2><div class="mut">' + esc(o.titulo) + '</div><div class="score ' + (ap ? 'ok' : 'ko') + '">' + nota + '%</div><div class="mut small">' + L.aciertos + ' de ' + L.total + ' correctas · necesitas 80%</div>' +
-        (res && res.diploma ? '<div class="card block" style="margin-top:16px">🎓 <b>¡Has completado el nivel!</b> Ya tienes tu diploma.</div>' : '');
+      h = '<div class="big">' + (ap ? '' + ICO('award') + '' : '' + ICO('book') + '') + '</div><h2>' + (ap ? '¡Examen aprobado!' : 'Casi… inténtalo otra vez') + '</h2><div class="mut">' + esc(o.titulo) + '</div><div class="score ' + (ap ? 'ok' : 'ko') + '">' + nota + '%</div><div class="mut small">' + L.aciertos + ' de ' + L.total + ' correctas · necesitas 80%</div>' +
+        (res && res.diploma ? '<div class="card block" style="margin-top:16px">' + ICO('award') + '<b>¡Has completado el nivel!</b> Ya tienes tu certificado de progreso.</div>' : '');
     } else {
       var xp = 10 + (L.fallos === 0 ? 5 : 0); sumarXP(xp); if (o.fin) o.fin();
-      h = '<div class="big">' + (L.fallos === 0 ? '🏆' : '✅') + '</div><h2>' + (L.fallos === 0 ? '¡Perfecto!' : '¡Completado!') + '</h2><div class="mut">' + esc(o.titulo || '') + '</div><div class="stats" style="margin-top:26px"><div class="card stat"><div class="v">+' + xp + '</div><div class="l">XP</div></div><div class="card stat"><div class="v">🔥 ' + racha() + '</div><div class="l">racha</div></div><div class="card stat"><div class="v">' + L.fallos + '</div><div class="l">fallos</div></div></div>';
+      h = '<div class="big">' + (L.fallos === 0 ? '' + ICO('trophy') + '' : '' + ICO('check') + '') + '</div><h2>' + (L.fallos === 0 ? '¡Perfecto!' : '¡Completado!') + '</h2><div class="mut">' + esc(o.titulo || '') + '</div><div class="stats" style="margin-top:26px"><div class="card stat"><div class="v">+' + xp + '</div><div class="l">XP</div></div><div class="card stat"><div class="v">' + ICO('flame') + '' + racha() + '</div><div class="l">racha</div></div><div class="card stat"><div class="v">' + L.fallos + '</div><div class="l">fallos</div></div></div>';
     }
     layer.innerHTML = '<div class="lesson"><div class="body result">' + h + '</div><button class="btn acc" id="fin">Continuar</button></div>';
     $('#fin').onclick = function () { cerrarLeccion(); if (res && res.diploma) go('diploma', res.diploma, true); };
@@ -660,10 +762,10 @@
     cab('Perfil', u.email || '');
     var dips = root.NIVELES.filter(function (n) { return p.diplomas[n.id]; });
     var nErr = Object.keys(p.errores).filter(function (k) { return p.errores[k] > 0; }).length;
-    app.innerHTML = '<div class="card prof"><div class="avatar">' + esc($('#avatar').textContent) + '</div><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:18px">' + esc(u.nombre) + '</div><div class="mut small" style="overflow:hidden;text-overflow:ellipsis">' + esc(u.email) + '</div><div class="small" style="margin-top:4px">' + (Store.remoto ? '☁️ Progreso guardado en tu cuenta' : '📱 Modo local: progreso solo en este móvil') + '</div></div><button class="chip" id="ren">Editar</button></div>' +
-      '<div class="stats" style="margin-top:10px"><div class="card stat"><div class="v">' + (p.xp || 0) + '</div><div class="l">XP total</div></div><div class="card stat"><div class="v">🔥 ' + racha() + '</div><div class="l">racha</div></div><div class="card stat"><div class="v">' + dips.length + '</div><div class="l">diplomas</div></div></div>' +
+    app.innerHTML = '<div class="card prof"><div class="avatar">' + esc($('#avatar').textContent) + '</div><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:18px">' + esc(u.nombre) + '</div><div class="mut small" style="overflow:hidden;text-overflow:ellipsis">' + esc(u.email) + '</div><div class="small" style="margin-top:4px">' + (Store.remoto ? '' + ICO('cloud') + 'Progreso guardado en tu cuenta' : '' + ICO('phone') + 'Modo local: progreso solo en este móvil') + '</div></div><button class="chip" id="ren">Editar</button></div>' +
+      '<div class="stats" style="margin-top:10px"><div class="card stat"><div class="v">' + (p.xp || 0) + '</div><div class="l">XP total</div></div><div class="card stat"><div class="v">' + ICO('flame') + '' + racha() + '</div><div class="l">racha</div></div><div class="card stat"><div class="v">' + dips.length + '</div><div class="l">certificados</div></div></div>' +
       (nErr ? '<button class="btn acc" id="rep" style="margin-top:12px">Repasar mis fallos (' + nErr + ')</button>' : '') +
-      (dips.length ? '<div class="h2">Diplomas</div><div class="card list">' + dips.map(function (n) { return '<button class="it" data-dip="' + n.id + '" style="width:100%;text-align:left"><div class="tx"><div class="a">🎓 ' + esc(n.t) + '</div><div class="b">' + esc(p.diplomas[n.id]) + '</div></div><span class="mut">›</span></button>'; }).join('') + '</div>' : '') +
+      (dips.length ? '<div class="h2">Certificados</div><div class="card list">' + dips.map(function (n) { return '<button class="it" data-dip="' + n.id + '" style="width:100%;text-align:left"><div class="tx"><div class="a">' + ICO('award') + '' + esc(n.t) + '</div><div class="b">' + esc(p.diplomas[n.id]) + '</div></div><span class="mut">›</span></button>'; }).join('') + '</div>' : '') +
       '<div class="h2">Audio</div><div class="card"><div class="rowl"><span>Acento</span><div class="seg"><button data-ac="en-GB" class="' + (AJ.acento === 'en-GB' ? 'on' : '') + '">Británico</button><button data-ac="en-US" class="' + (AJ.acento === 'en-US' ? 'on' : '') + '">Americano</button></div></div>' +
       '<div class="rowl"><span>Velocidad</span><div class="seg"><button data-vel="0" class="' + (!AJ.lenta ? 'on' : '') + '">Normal</button><button data-vel="1" class="' + (AJ.lenta ? 'on' : '') + '">Lenta</button></div></div><div class="rowl"><span>Probar voz</span>' + spk('The inspection has been accepted.') + '</div></div>' +
       '<div class="h2">Objetivo diario</div><div class="card"><div class="rowl"><span>XP al día</span><div class="seg">' + [10, 30, 50].map(function (m) { return '<button data-meta="' + m + '" class="' + ((p.meta || 30) === m ? 'on' : '') + '">' + m + '</button>'; }).join('') + '</div></div></div>' +
@@ -687,7 +789,7 @@
     var a = $('#auth'); a.hidden = false;
     var reg = modo === 'registro' || !Store.remoto;
     a.innerHTML = '<div class="auth"><img class="logo" src="icons/icon-192.png" alt=""><h1>Inglés Aeronáutico QA</h1><p>Curso de inglés técnico para inspectores de calidad y verificadores</p>' +
-      '<div class="feat"><span>🎓 Curso por niveles</span><span>⚠️ ' + root.DEFECTOS.length + ' defectos</span><span>💬 ' + root.FRASES.length + ' frases</span><span>✈️ Avión interactivo</span></div>' +
+      '<div class="feat"><span>' + ICO('award') + 'Curso por niveles</span><span>' + ICO('alert') + ' ' + root.DEFECTOS.length + ' defectos</span><span>' + ICO('chat') + ' ' + root.FRASES.length + ' frases</span><span>' + ICO('plane') + 'Avión interactivo</span></div>' +
       (!Store.remoto ? '<div class="note">Versión de prueba: las cuentas en la nube aún no están activadas. Tu progreso se guardará en este dispositivo.</div>' : '') +
       '<form id="f">' + (reg ? '<label class="field"><span>Nombre</span><input name="nombre" autocomplete="name" required></label>' : '') +
       '<label class="field"><span>Correo electrónico</span><input name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" required></label>' +

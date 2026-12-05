@@ -7,4 +7,4 @@ window.FIREBASE_CONFIG = {
   projectId: '',
   appId: ''
 };
-window.APP_VERSION = '0.3.0';
+window.APP_VERSION = '0.4.0';

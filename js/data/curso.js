@@ -4,9 +4,9 @@
   'use strict';
 
   root.NIVELES = [
-    { id: 'n1', t: 'Nivel 1 · Básico', sub: 'Lo esencial para moverte en la línea', color: '#1E8E5A' },
-    { id: 'n2', t: 'Nivel 2 · Intermedio', sub: 'Describir defectos y redactar hallazgos', color: '#17406B' },
-    { id: 'n3', t: 'Nivel 3 · Avanzado', sub: 'Documentación, auditorías y reuniones', color: '#8A3FB8' }
+    { id: 'n1', t: 'Nivel 1 · Básico', sub: 'Lo esencial para moverte en la línea', color: '#3B6E62' },
+    { id: 'n2', t: 'Nivel 2 · Intermedio', sub: 'Describir defectos y redactar hallazgos', color: '#2F5F8A' },
+    { id: 'n3', t: 'Nivel 3 · Avanzado', sub: 'Documentación, auditorías y reuniones', color: '#4B4F68' }
   ];
 
   /* Cada unidad: teoria [titulo, html], vocab [en, es], quiz [pregunta, opciones, índice correcto, explicación],
@@ -14,7 +14,7 @@
   root.UNIDADES = [
     /* ===================== NIVEL 1 ===================== */
     {
-      id: 'c1', nivel: 'n1', ico: '👋', t: 'Presentarse en la línea', d: 'Saludar, decir tu puesto y pedir ayuda',
+      id: 'c1', nivel: 'n1', ico: 'user', t: 'Presentarse en la línea', d: 'Saludar, decir tu puesto y pedir ayuda',
       teoria: [
         ['Presentarte', '<p>Para presentarte usa <b>I am</b> + tu puesto. En inglés el puesto lleva artículo: <b>a</b> / <b>an</b>.</p><ul><li><b>I am a quality inspector.</b> — Soy inspector de calidad.</li><li><b>I am an inspector</b> (an delante de sonido vocálico).</li><li><b>I work in the final assembly line.</b> — Trabajo en la línea de montaje final.</li></ul><p class="tip">Error típico: decir <s>I am quality inspector</s>. Falta el artículo <b>a</b>.</p>'],
         ['Verbo to be', '<p>El verbo más usado en inspección. Sirve para describir el estado de algo.</p><table><tr><td>I am</td><td>I am not</td><td>Am I…?</td></tr><tr><td>It is</td><td>It is not (isn\'t)</td><td>Is it…?</td></tr><tr><td>They are</td><td>They are not (aren\'t)</td><td>Are they…?</td></tr></table><ul><li><b>The part is ready.</b> — La pieza está lista.</li><li><b>The clamps are missing.</b> — Faltan las abrazaderas.</li><li><b>Is the area clean?</b> — ¿Está limpia la zona?</li></ul>'],
@@ -31,7 +31,7 @@
       ]
     },
     {
-      id: 'c2', nivel: 'n1', ico: '✈️', t: 'Partes del avión', d: 'Fuselaje, alas, superficies de mando y estructura',
+      id: 'c2', nivel: 'n1', ico: 'plane', t: 'Partes del avión', d: 'Fuselaje, alas, superficies de mando y estructura',
       teoria: [
         ['Grandes conjuntos', '<p>El avión se divide en grandes conjuntos. Aprende primero estos:</p><ul><li><b>fuselage</b> — fuselaje</li><li><b>wing</b> — ala</li><li><b>empennage / tail</b> — empenaje / cola</li><li><b>landing gear</b> — tren de aterrizaje</li><li><b>engine</b> y <b>nacelle</b> — motor y góndola</li><li><b>pylon</b> — pilón (une motor y ala)</li></ul><p class="tip">Practica tocando las zonas en <b>Herramientas → Avión interactivo</b>.</p>'],
         ['Estructura del fuselaje', '<p>Lo que ves al inspeccionar por dentro:</p><ul><li><b>skin</b> — revestimiento</li><li><b>frame (FR)</b> — cuaderna</li><li><b>stringer (STR)</b> — larguerillo</li><li><b>floor beam</b> — viga de suelo</li><li><b>clip</b> / <b>cleat</b> — escuadra de unión</li><li><b>bulkhead</b> — mamparo</li></ul><p>En el ala: <b>spar</b> (larguero), <b>rib</b> (costilla), <b>wing box</b> (cajón del ala).</p>'],
@@ -49,7 +49,7 @@
       ]
     },
     {
-      id: 'c3', nivel: 'n1', ico: '🔢', t: 'Números, medidas y deletreo', d: 'Alfabeto OTAN, part numbers y unidades',
+      id: 'c3', nivel: 'n1', ico: 'hash', t: 'Números, medidas y deletreo', d: 'Alfabeto OTAN, part numbers y unidades',
       teoria: [
         ['Alfabeto OTAN', '<p>Para dictar referencias sin errores se usa el alfabeto fonético: <b>Alfa, Bravo, Charlie, Delta, Echo, Foxtrot…</b></p><p><b>«Part number D-A-5-2…»</b> se dicta: <b>Delta Alfa Five Two…</b></p><p class="tip">Tienes la tabla completa y un entrenador en <b>Herramientas → Alfabeto y números</b>.</p>'],
         ['Cómo se leen los números', '<ul><li><b>0</b> se dice <b>zero</b> (en algunos sitios <b>oh</b>, pero en referencias mejor <b>zero</b>).</li><li><b>9</b> en radio se dice <b>niner</b>.</li><li><b>2.5 mm</b> → <b>two point five millimetres</b> (en inglés el decimal es un <b>punto</b>).</li><li><b>0.25</b> → <b>zero point two five</b>.</li><li><b>1,500</b> → <b>one thousand five hundred</b> (la coma separa miles).</li></ul><p class="tip">Error típico: escribir <s>2,5 mm</s> en un informe en inglés. Se escribe <b>2.5 mm</b>.</p>'],
@@ -66,7 +66,7 @@
       ]
     },
     {
-      id: 'c4', nivel: 'n1', ico: '🔍', t: 'La inspección', d: 'Pedir, aceptar y rechazar una inspección',
+      id: 'c4', nivel: 'n1', ico: 'search', t: 'La inspección', d: 'Pedir, aceptar y rechazar una inspección',
       teoria: [
         ['Aceptar y rechazar', '<ul><li><b>accepted</b> / <b>rejected</b> — aceptado / rechazado</li><li><b>acceptable as is</b> — aceptable tal cual</li><li><b>hold point</b> — punto de parada (no se sigue sin inspección)</li><li><b>sign off</b> — firmar la operación</li></ul><p><b>The inspection has been rejected. Please rework the fillet seal.</b></p>'],
         ['El imperativo', '<p>Para dar instrucciones claras se usa el verbo sin sujeto:</p><ul><li><b>Remove</b> the panel. — Desmonta el panel.</li><li><b>Clean</b> the area. — Limpia la zona.</li><li><b>Do not close</b> the access. — No cierres el acceso.</li></ul><p class="tip">En inglés técnico se prefiere <b>do not</b> a <b>don\'t</b>.</p>'],
@@ -85,7 +85,7 @@
 
     /* ===================== NIVEL 2 ===================== */
     {
-      id: 'c5', nivel: 'n2', ico: '⚠️', t: 'Describir defectos', d: 'There is / there are y adjetivos de daño',
+      id: 'c5', nivel: 'n2', ico: 'alert', t: 'Describir defectos', d: 'There is / there are y adjetivos de daño',
       teoria: [
         ['There is / there are', '<p>Para decir que <b>hay</b> un defecto:</p><ul><li><b>There is a scratch</b> on the skin. — Hay un arañazo.</li><li><b>There are two dents</b> near FR 40. — Hay dos abolladuras.</li><li><b>There is no</b> sealant. / <b>There are no</b> clamps. — No hay…</li></ul><p class="tip">Error típico: <s>It has a scratch</s> o <s>Has a scratch</s> para decir «hay». Se dice <b>There is</b>.</p>'],
         ['Missing, damaged, loose…', '<p>Los adjetivos de estado van <b>después</b> del verbo <b>to be</b>:</p><ul><li>The washer <b>is missing</b>. — Falta la arandela.</li><li>The connector <b>is loose</b>. — El conector está flojo.</li><li>The insulation <b>is damaged</b>. — El aislamiento está dañado.</li><li>The part <b>is out of tolerance</b>.</li></ul><p>O delante del nombre: <b>a missing washer</b>, <b>a damaged wire</b>.</p>'],
@@ -102,7 +102,7 @@
       ]
     },
     {
-      id: 'c6', nivel: 'n2', ico: '💧', t: 'Sellantes', d: 'Curado, cordones, interposición y caducidad',
+      id: 'c6', nivel: 'n2', ico: 'droplet', t: 'Sellantes', d: 'Curado, cordones, interposición y caducidad',
       teoria: [
         ['Tipos de sellado', '<ul><li><b>fillet seal</b> — cordón de sellado sobre una unión</li><li><b>faying surface seal</b> / <b>interposition seal</b> — sellado de interposición entre superficies</li><li><b>wet installation</b> — fijaciones montadas en húmedo con sellante</li><li><b>squeeze-out</b> — rebose de sellante</li><li><b>brush coat</b> — capa a brocha</li></ul>'],
         ['Vida del sellante', '<ul><li><b>application time / work life</b> — tiempo de aplicación</li><li><b>tack-free time</b> — tiempo hasta dejar de ser pegajoso</li><li><b>cure time</b> — tiempo de curado</li><li><b>shelf life</b> / <b>expiry date</b> — vida en almacén / caducidad</li></ul><p><b>The sealant is still tacky. It is not fully cured.</b></p>'],
@@ -119,7 +119,7 @@
       ]
     },
     {
-      id: 'c7', nivel: 'n2', ico: '⚡', t: 'Eléctrico y mazos', d: 'Cables, conectores, rutado y metalización',
+      id: 'c7', nivel: 'n2', ico: 'zap', t: 'Eléctrico y mazos', d: 'Cables, conectores, rutado y metalización',
       teoria: [
         ['Componentes', '<ul><li><b>wire</b> — cable (conductor individual) · <b>harness / bundle</b> — mazo</li><li><b>connector</b>, <b>pin</b>, <b>socket</b>, <b>backshell</b></li><li><b>clamp</b> — abrazadera · <b>cable tie</b> — brida</li><li><b>grommet</b> — pasamuros · <b>sleeving</b> — funda</li><li><b>bonding lead / jumper</b> — trenza de masa</li></ul>'],
         ['Defectos de rutado', '<ul><li><b>chafing</b> — roce</li><li><b>insufficient clearance</b> — separación insuficiente</li><li><b>bend radius too small</b> — radio de curvatura insuficiente</li><li><b>under tension</b> — tenso</li><li><b>unsupported</b> — sin soportar</li></ul><p><b>The harness is chafing against the frame at FR 45.</b></p><p class="tip">Se dice chafing <b>against</b> / <b>on</b> algo.</p>'],
@@ -136,7 +136,7 @@
       ]
     },
     {
-      id: 'c8', nivel: 'n2', ico: '🔩', t: 'Estructura y fijaciones', d: 'Remaches, taladros, frenados y suplementos',
+      id: 'c8', nivel: 'n2', ico: 'bolt', t: 'Estructura y fijaciones', d: 'Remaches, taladros, frenados y suplementos',
       teoria: [
         ['Fijaciones', '<ul><li><b>rivet</b> — remache · <b>blind rivet</b> — remache ciego</li><li><b>bolt</b> + <b>nut</b> + <b>washer</b> — tornillo + tuerca + arandela</li><li><b>lockbolt</b> + <b>collar</b> — perno + collarín</li><li><b>lockwire</b> — alambre de frenado · <b>cotter pin</b> — pasador</li></ul>'],
         ['Taladros', '<ul><li><b>hole</b> — taladro · <b>countersink</b> — avellanado</li><li><b>oversized / undersized</b> — por encima / por debajo de medida</li><li><b>elongated</b> — ovalizado</li><li><b>edge distance</b> — distancia al borde</li><li><b>pitch</b> — paso entre fijaciones</li></ul>'],
@@ -153,7 +153,7 @@
       ]
     },
     {
-      id: 'c9', nivel: 'n2', ico: '✍️', t: 'Redactar hallazgos', d: 'La voz pasiva y la estructura del hallazgo',
+      id: 'c9', nivel: 'n2', ico: 'pen', t: 'Redactar hallazgos', d: 'La voz pasiva y la estructura del hallazgo',
       teoria: [
         ['La voz pasiva', '<p>En los informes importa <b>lo que se encontró</b>, no quién. Por eso se usa la pasiva: <b>to be + participio</b>.</p><ul><li>Activa: <i>I found a crack.</i></li><li>Pasiva: <b>A crack was found.</b></li><li><b>The part was installed upside down.</b></li><li><b>The fasteners have been replaced.</b></li></ul>'],
         ['Estilo telegráfico', '<p>Muchos registros usan frases cortas sin artículos ni verbo:</p><ul><li><b>Crack found on FR 42 web, RH side.</b></li><li><b>Clamp missing at STA 1250.</b></li><li><b>Sealant not cured. Rework required.</b></li></ul><p class="tip">Mantén siempre el orden: <b>defecto → ubicación → tamaño → acción</b>.</p>'],
@@ -172,7 +172,7 @@
 
     /* ===================== NIVEL 3 ===================== */
     {
-      id: 'c10', nivel: 'n3', ico: '📋', t: 'NCR y disposiciones', d: 'Present perfect, disposiciones y concesiones',
+      id: 'c10', nivel: 'n3', ico: 'clipboard', t: 'NCR y disposiciones', d: 'Present perfect, disposiciones y concesiones',
       teoria: [
         ['Present perfect', '<p>Para hablar del estado actual de algo que ya ha pasado: <b>have / has + participio</b>.</p><ul><li><b>The NCR has been raised.</b> — Se ha abierto la NCR.</li><li><b>Engineering has not replied yet.</b> — Ingeniería aún no ha contestado.</li><li><b>Have you signed the work order?</b></li></ul><p class="tip"><b>yet</b> en negativas y preguntas; <b>already</b> en afirmativas.</p>'],
         ['Disposiciones', '<ul><li><b>use as is</b> — usar tal cual</li><li><b>rework</b> — retrabajar (volver a dejarlo según plano)</li><li><b>repair</b> — reparar (solución distinta al plano, aprobada)</li><li><b>scrap</b> — achatarrar</li><li><b>return to supplier</b> — devolver al proveedor</li><li><b>concession</b> / <b>deviation</b> — concesión / desviación</li></ul>'],
@@ -189,7 +189,7 @@
       ]
     },
     {
-      id: 'c11', nivel: 'n3', ico: '📐', t: 'Inglés técnico simplificado', d: 'Escribir claro, corto y sin ambigüedades',
+      id: 'c11', nivel: 'n3', ico: 'file', t: 'Inglés técnico simplificado', d: 'Escribir claro, corto y sin ambigüedades',
       teoria: [
         ['Por qué simplificar', '<p>La documentación aeronáutica la leen personas de muchos países. El <b>inglés técnico simplificado</b> busca que cada frase tenga <b>un solo significado</b>. Estas son pautas generales, explicadas con nuestras palabras:</p><ul><li>Frases cortas: una idea por frase.</li><li>Una palabra = un significado.</li><li>Voz activa en las instrucciones.</li><li>Nada de jerga ni abreviaturas no aprobadas.</li></ul>'],
         ['Instrucciones', '<ul><li>Empieza por el verbo: <b>Remove the panel.</b></li><li>Una acción por frase si es posible.</li><li>Pon las advertencias antes de la acción: <b>Wear gloves. Then apply the sealant.</b></li></ul><p class="tip">Mal: <s>The panel should be removed before the sealant gets applied, if possible.</s><br>Bien: <b>Remove the panel. Apply the sealant.</b></p>'],
@@ -206,7 +206,7 @@
       ]
     },
     {
-      id: 'c12', nivel: 'n3', ico: '💬', t: 'Reuniones y escalado', d: 'Pedir, proponer, discrepar y escalar con educación',
+      id: 'c12', nivel: 'n3', ico: 'chat', t: 'Reuniones y escalado', d: 'Pedir, proponer, discrepar y escalar con educación',
       teoria: [
         ['Pedir y proponer', '<ul><li><b>Could you send me…?</b> — ¿Me podrías enviar…?</li><li><b>Would it be possible to…?</b> — ¿Sería posible…?</li><li><b>I suggest that we…</b> — Propongo que…</li><li><b>Shall we review the open items?</b> — ¿Revisamos los puntos abiertos?</li></ul>'],
         ['Discrepar con educación', '<ul><li><b>I see your point, but…</b></li><li><b>I am not sure I agree. The drawing says…</b></li><li><b>With respect, this does not meet the requirement.</b></li></ul><p class="tip">Apoya siempre la discrepancia en un dato: plano, especificación, medida.</p>'],
@@ -223,7 +223,7 @@
       ]
     },
     {
-      id: 'c13', nivel: 'n3', ico: '🛡️', t: 'Auditorías, FOD y factores humanos', d: 'Hallazgos de auditoría, seguridad y errores humanos',
+      id: 'c13', nivel: 'n3', ico: 'shield', t: 'Auditorías, FOD y factores humanos', d: 'Hallazgos de auditoría, seguridad y errores humanos',
       teoria: [
         ['Auditorías', '<ul><li><b>audit</b> / <b>auditor</b> / <b>auditee</b> — auditoría / auditor / auditado</li><li><b>finding</b> — hallazgo · <b>observation</b> — observación</li><li><b>objective evidence</b> — evidencia objetiva</li><li><b>non-compliance</b> — incumplimiento</li></ul><p><b>Objective evidence: the torque wrench used was out of calibration.</b></p>'],
         ['FOD', '<ul><li><b>Foreign Object Debris</b> — el objeto · <b>Foreign Object Damage</b> — el daño que causa</li><li><b>FOD walk</b> — batida de FOD</li><li><b>tool control</b> / <b>shadow board</b> — control de herramientas / panel de siluetas</li><li><b>clean as you go</b> — limpia mientras trabajas</li></ul>'],

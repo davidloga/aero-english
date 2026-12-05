@@ -4,14 +4,15 @@
 (function (root) {
   'use strict';
   root.CATS_DEF = [
-    { id: 'sel', es: 'Sellantes', en: 'Sealants', ico: '💧' },
-    { id: 'ele', es: 'Eléctrico', en: 'Electrical', ico: '⚡' },
-    { id: 'maz', es: 'Rutado de mazos', en: 'Harness routing', ico: '🧵' },
-    { id: 'est', es: 'Estructura', en: 'Structure', ico: '🛠️' },
-    { id: 'fij', es: 'Fijaciones', en: 'Fasteners', ico: '🔩' },
-    { id: 'sup', es: 'Superficie y corrosión', en: 'Surface and corrosion', ico: '🎨' },
-    { id: 'com', es: 'Composite', en: 'Composites', ico: '🧩' },
-    { id: 'fod', es: 'FOD y limpieza', en: 'FOD and cleanliness', ico: '🧹' }
+    { id: 'sel', es: 'Sellantes', en: 'Sealants', ico: 'droplet' },
+    { id: 'ele', es: 'Eléctrico', en: 'Electrical', ico: 'zap' },
+    { id: 'maz', es: 'Rutado de mazos', en: 'Harness routing', ico: 'cable' },
+    { id: 'est', es: 'Estructura', en: 'Structure', ico: 'grid' },
+    { id: 'fij', es: 'Fijaciones', en: 'Fasteners', ico: 'bolt' },
+    { id: 'sup', es: 'Superficie y corrosión', en: 'Surface and corrosion', ico: 'brush' },
+    { id: 'com', es: 'Composite', en: 'Composites', ico: 'layers' },
+    { id: 'fod', es: 'FOD y limpieza', en: 'FOD and cleanliness', ico: 'broom' },
+    { id: 'pro', es: 'Proceso y documentación', en: 'Process and records', ico: 'clipboard' }
   ];
 
   /* [cat, español, inglés, descripción, frase de ejemplo en inglés] */
@@ -23,7 +24,7 @@
     ['sel', 'Falta de adherencia', 'Lack of adhesion / disbond', 'El sellante se despega de la superficie, normalmente por mala limpieza o preparación previa.', 'The sealant has disbonded from the surface.'],
     ['sel', 'Exceso de sellante', 'Excess sealant', 'Sellante fuera de la zona requerida que puede tapar drenajes, interferir con montajes o añadir peso.', 'Excess sealant must be removed from the drain hole.'],
     ['sel', 'Falta de rebose', 'No squeeze-out', 'En fijaciones montadas en húmedo, la ausencia de rebose indica que puede no haber sellante suficiente en la interposición.', 'There is no squeeze-out around the fastener.'],
-    ['sel', 'Sellante caducado', 'Expired sealant', 'Material usado fuera de su fecha de caducidad o de su vida útil de aplicación.', 'The sealant used was past its expiry date.'],
+    ['pro', 'Sellante caducado', 'Expired sealant', 'Material usado fuera de su fecha de caducidad o de su vida útil de aplicación.', 'The sealant used was past its expiry date.'],
     ['sel', 'Sellante agrietado', 'Cracked sealant', 'Grietas en el sellante ya curado, por movimiento de la unión o por espesor excesivo.', 'The sealant is cracked at the corner of the fillet.'],
 
     ['ele', 'Aislamiento dañado', 'Damaged insulation', 'Cortes, roces o quemaduras en el aislamiento del cable que pueden dejar el conductor al aire.', 'The wire insulation is damaged and the conductor is visible.'],
@@ -88,7 +89,7 @@
     ['fod', 'FOD (objeto extraño)', 'FOD (foreign object debris)', 'Cualquier objeto o resto que no debería estar en el avión: virutas, tornillos, herramientas, envoltorios.', 'FOD was found inside the wing box.'],
     ['fod', 'Daño en álabes del fan', 'Fan blade damage', 'Álabes doblados, mellados o rotos por la ingestión de un objeto extraño o de un ave.', 'There is fan blade damage caused by foreign object ingestion.'],
     ['fod', 'Virutas metálicas', 'Swarf / metal chips', 'Restos de taladrado o mecanizado que quedan en la zona de trabajo.', 'There is swarf in the bottom of the bay.'],
-    ['fod', 'Herramienta olvidada', 'Lost tool', 'Una herramienta no aparece al terminar el trabajo; la zona no puede cerrarse.', 'A tool is missing. The area cannot be closed.'],
+    ['pro', 'Herramienta olvidada', 'Lost tool', 'Una herramienta no aparece al terminar el trabajo; la zona no puede cerrarse.', 'A tool is missing. The area cannot be closed.'],
     ['fod', 'Contaminación', 'Contamination', 'Grasa, aceite, polvo u otros restos en una superficie que debe estar limpia.', 'The surface is contaminated with grease.']
   ];
 
